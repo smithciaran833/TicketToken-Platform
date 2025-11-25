@@ -1,0 +1,313 @@
+## venue-dashboard Key File Contents
+### File: ../frontend/venue-dashboard/app/staff/page.tsx
+```typescript
+'use client'
+
+import React, { useState } from 'react'
+import Sidebar from '@/components/layout/Sidebar'
+import { 
+  Users, 
+  Plus, 
+  Search, 
+  Shield,
+  Calendar,
+  Clock,
+  MapPin,
+  Phone,
+  Mail,
+  Edit,
+  Trash2,
+  CheckCircle,
+  XCircle,
+  AlertCircle,
+  UserCheck,
+  Scan,
+  Star
+} from 'lucide-react'
+
+const staffMembers = [
+  {
+    id: 1,
+    name: "Sarah Johnson",
+    role: "Security Manager",
+    email: "sarah.j@electricparadise.com",
+    phone: "+1 (305) 555-0123",
+    status: "active",
+    gateAssignment: "Main Entrance",
+    shifts: 12,
+    lastWorked: "2024-06-20",
+    rating: 4.9,
+    certifications: ["Security License", "First Aid"],
+    hourlyRate: 28
+  },
+  {
+    id: 2,
+    name: "Mike Rodriguez",
+    role: "Gate Operator",
+    email: "mike.r@electricparadise.com", 
+    phone: "+1 (305) 555-0124",
+    status: "active",
+    gateAssignment: "VIP Entrance",
+    shifts: 8,
+    lastWorked: "2024-06-19",
+    rating: 4.7,
+    certifications: ["Crowd Control"],
+    hourlyRate: 22
+  },
+  {
+    id: 3,
+    name: "Lisa Chen",
+    role: "Ticket Scanner",
+    email: "lisa.c@electricparadise.com",
+    phone: "+1 (305) 555-0125", 
+    status: "off_duty",
+    gateAssignment: "Side Entrance",
+    shifts: 6,
+    lastWorked: "2024-06-15",
+    rating: 4.8,
+    certifications: ["Customer Service"],
+    hourlyRate: 18
+  },
+  {
+    id: 4,
+    name: "David Park",
+    role: "Supervisor",
+    email: "david.p@electricparadise.com",
+    phone: "+1 (305) 555-0126",
+    status: "active", 
+    gateAssignment: "All Areas",
+    shifts: 15,
+    lastWorked: "2024-06-21",
+    rating: 4.9,
+    certifications: ["Security License", "Management", "First Aid"],
+    hourlyRate: 32
+  }
+]
+
+const gateAssignments = [
+  {
+    id: 1,
+    name: "Main Entrance",
+    capacity: 500,
+    currentStaff: 3,
+    requiredStaff: 4,
+    status: "understaffed",
+    nextEvent: "Tonight at 8:00 PM",
+    staffMembers: ["Sarah Johnson", "Mike Rodriguez", "Lisa Chen"]
+  },
+  {
+    id: 2,
+    name: "VIP Entrance", 
+    capacity: 100,
+    currentStaff: 2,
+    requiredStaff: 2,
+```
+
+### File: ../frontend/venue-dashboard/app/dashboard/page.tsx
+```typescript
+'use client'
+
+import React from 'react'
+import Sidebar from '@/components/layout/Sidebar'
+import {
+  Building2,
+  DollarSign,
+  Calendar,
+  Users,
+  TrendingUp,
+  Search,
+  Plus,
+  Eye
+} from 'lucide-react'
+import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+
+export default function Dashboard() {
+  // Mock data for charts
+  const salesData = [
+    { name: 'Mon', sales: 2400, revenue: 4800 },
+    { name: 'Tue', sales: 1398, revenue: 2796 },
+    { name: 'Wed', sales: 9800, revenue: 19600 },
+    { name: 'Thu', sales: 3908, revenue: 7816 },
+    { name: 'Fri', sales: 4800, revenue: 9600 },
+    { name: 'Sat', sales: 3800, revenue: 7600 },
+    { name: 'Sun', sales: 4300, revenue: 8600 }
+  ]
+
+  const revenueData = [
+    { name: 'Jan', revenue: 45000 },
+    { name: 'Feb', revenue: 52000 },
+    { name: 'Mar', revenue: 48000 },
+    { name: 'Apr', revenue: 61000 },
+    { name: 'May', revenue: 55000 },
+    { name: 'Jun', revenue: 67000 }
+  ]
+
+  const stats = [
+    {
+      title: 'Total Revenue',
+      value: '$485,750',
+      change: '+12.5%',
+      icon: DollarSign,
+      color: 'text-green-600',
+      bgColor: 'bg-green-100'
+    },
+    {
+      title: 'Tickets Sold',
+      value: '12,450',
+      change: '+8.2%',
+      icon: Users,
+      color: 'text-blue-600',
+      bgColor: 'bg-blue-100'
+    },
+    {
+      title: 'Events This Month',
+      value: '28',
+      change: '+15.3%',
+      icon: Calendar,
+      color: 'text-purple-600',
+      bgColor: 'bg-purple-100'
+    },
+    {
+      title: 'Avg Ticket Price',
+      value: '$85',
+      change: '+3.1%',
+      icon: TrendingUp,
+      color: 'text-orange-600',
+      bgColor: 'bg-orange-100'
+    }
+  ]
+
+  const upcomingEvents = [
+    {
+      id: 1,
+      name: 'Saturday Night Fever',
+      date: 'Tonight',
+      time: '10:00 PM',
+      ticketsSold: 850,
+      capacity: 1000,
+      revenue: '$42,500'
+    },
+    {
+      id: 2,
+      name: 'Deep House Sessions',
+      date: 'Tomorrow',
+      time: '9:00 PM',
+      ticketsSold: 720,
+      capacity: 800,
+      revenue: '$36,000'
+    },
+    {
+      id: 3,
+      name: 'Techno Thursday',
+      date: 'Thu, Jun 27',
+      time: '11:00 PM',
+      ticketsSold: 445,
+      capacity: 1200,
+      revenue: '$22,250'
+    }
+```
+
+### File: ../frontend/venue-dashboard/app/account/page.tsx
+```typescript
+'use client'
+
+import React, { useState } from 'react'
+import Sidebar from '@/components/layout/Sidebar'
+import {
+  User,
+  Mail,
+  Phone,
+  MapPin,
+  Calendar,
+  Shield,
+  Key,
+  Camera,
+  Edit3,
+  Save,
+  Check,
+  Bell,
+  Smartphone,
+  Lock,
+  Globe,
+  Building2,
+  CreditCard,
+  Activity,
+  Clock,
+  Download,
+  FileText
+} from 'lucide-react'
+
+export default function AccountProfile() {
+  const [isEditing, setIsEditing] = useState(false)
+  const [saved, setSaved] = useState(false)
+  
+  const [userProfile, setUserProfile] = useState({
+    firstName: 'Sarah',
+    lastName: 'Mitchell',
+    email: 'sarah@sunsetbeachclub.com',
+    phone: '+1 (305) 555-0123',
+    title: 'Venue Manager',
+    department: 'Operations',
+    location: 'Miami Beach, FL',
+    timezone: 'America/New_York',
+    joinDate: 'March 15, 2023',
+    lastLogin: '2 hours ago',
+    avatar: null
+  })
+
+  const [securitySettings, setSecuritySettings] = useState({
+    twoFactorEnabled: true,
+    emailAlerts: true,
+    loginAlerts: true,
+    deviceAlerts: false
+  })
+
+  const handleSave = () => {
+    setSaved(true)
+    setIsEditing(false)
+    setTimeout(() => setSaved(false), 3000)
+  }
+
+  const activityLog = [
+    {
+      action: 'Logged in',
+      device: 'MacBook Pro - Chrome',
+      location: 'Miami Beach, FL',
+      time: '2 hours ago',
+      status: 'success'
+    },
+    {
+      action: 'Updated event settings',
+      device: 'iPhone - Safari',
+      location: 'Miami Beach, FL', 
+      time: '1 day ago',
+      status: 'success'
+    },
+    {
+      action: 'Password changed',
+      device: 'MacBook Pro - Chrome',
+      location: 'Miami Beach, FL',
+      time: '3 days ago',
+      status: 'success'
+    },
+    {
+      action: 'Failed login attempt',
+      device: 'Unknown - Unknown',
+      location: 'Los Angeles, CA',
+      time: '1 week ago',
+      status: 'blocked'
+    }
+  ]
+
+  return (
+    <div className="flex min-h-screen bg-gray-50">
+      <Sidebar />
+      
+      <div className="flex-1 ml-64">
+        {/* Header */}
+        <div className="bg-white border-b border-gray-200 px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Account Profile</h1>
+```
+

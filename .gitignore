@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+*/node_modules/
+**/node_modules/
+
+# Build artifacts
+target/
+*/target/
+**/target/
+build/
+*/build/
+**/build/
+
+# Large binary files
+*.so
+*.so.*
+*.dll
+*.dylib
+*.node
+
+# Next.js
+.next/
+*/.next/
+**/.next/
+
+# Package lock files (regeneratable)
+package-lock.json
+*/package-lock.json
+**/package-lock.json
+yarn.lock
+*/yarn.lock
+**/yarn.lock
+
+# Large data files
+*.dat
+geoip-*.dat
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+node_modules/
+**/node_modules/
+node_modules/
+**/node_modules/
+target/
+**/target/
+*.so
+*.node
+dist/
+.next/

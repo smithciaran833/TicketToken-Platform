@@ -1,0 +1,313 @@
+## consumer-app Key File Contents
+### File: ../frontend/consumer-app/src/app/wallet/page.tsx
+```typescript
+'use client';
+import { useState } from 'react';
+import {
+  Container,
+  Typography,
+  Box,
+  Card,
+  CardContent,
+  Button,
+  Grid,
+  Stack,
+  Chip,
+  Divider,
+  Alert,
+  Avatar,
+  IconButton,
+  List,
+  ListItem,
+  ListItemAvatar,
+  ListItemText,
+  ListItemSecondaryAction,
+} from '@mui/material';
+import {
+  AccountBalanceWallet,
+  Add,
+  Refresh,
+  Send,
+  Receipt,
+  Security,
+  ContentCopy,
+  QrCode,
+} from '@mui/icons-material';
+
+export default function WalletPage() {
+  const [isConnected, setIsConnected] = useState(false);
+  const [walletAddress] = useState('7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgHkm');
+
+  const walletBalance = {
+    sol: 2.45,
+    usdc: 150.75,
+    usd: 389.23,
+  };
+
+  const recentTransactions = [
+    {
+      id: '1',
+      type: 'purchase',
+      description: 'Ultra Music Festival - VIP Ticket',
+      amount: -75.00,
+      date: '2025-01-24',
+      status: 'completed',
+    },
+    {
+      id: '2',
+      type: 'sale',
+      description: 'Miami Music Week - GA Ticket',
+      amount: +45.00,
+      date: '2025-01-23',
+      status: 'completed',
+    },
+    {
+      id: '3',
+      type: 'deposit',
+      description: 'USDC Deposit',
+      amount: +100.00,
+      date: '2025-01-22',
+      status: 'completed',
+    },
+  ];
+
+  const handleConnectWallet = () => {
+    setIsConnected(true);
+    // In real app, this would connect to Phantom wallet
+  };
+
+  const handleDisconnectWallet = () => {
+    setIsConnected(false);
+  };
+
+  const copyAddress = () => {
+    navigator.clipboard.writeText(walletAddress);
+  };
+
+  return (
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
+        Wallet
+      </Typography>
+      <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+        Manage your crypto wallet and view transaction history
+      </Typography>
+
+      <Grid container spacing={4}>
+        {/* Wallet Connection */}
+        <Grid item xs={12} md={8}>
+          {!isConnected ? (
+            <Card sx={{ p: 4, textAlign: 'center' }}>
+              <AccountBalanceWallet sx={{ fontSize: 80, color: 'text.secondary', mb: 2 }} />
+              <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
+                Connect Your Wallet
+```
+
+### File: ../frontend/consumer-app/src/app/events/[id]/page.tsx
+```typescript
+'use client';
+import { useRouter } from "next/navigation";
+import { useState, use } from 'react';
+import {
+  Box,
+  Typography,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Avatar,
+  AvatarGroup,
+  Container,
+  Stack,
+  IconButton,
+  LinearProgress,
+  Paper,
+  Collapse,
+  Alert,
+  Grid,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+} from '@mui/material';
+import {
+  FavoriteOutlined,
+  Share,
+  LocationOn,
+  CalendarToday,
+  People,
+  Star,
+  CheckCircle,
+  Security,
+  Add,
+  Remove,
+  ExpandMore,
+  ExpandLess,
+  AccessTime,
+  DirectionsCar,
+  Train,
+  Warning,
+  MusicNote,
+  PlaceOutlined,
+  Phone,
+  Email,
+  Map,
+  MoneyOff,
+  ShoppingCart,
+  EventAvailable,
+} from '@mui/icons-material';
+
+interface TicketTier {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  perks: string[];
+  available: number;
+  total: number;
+  color: string;
+}
+
+interface Artist {
+  name: string;
+  genre: string;
+  stage: string;
+  time: string;
+  image: string;
+  isHeadliner: boolean;
+  bio: string;
+}
+
+export default function EventDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const router = useRouter();
+  const [selectedTier, setSelectedTier] = useState<string | null>(null);
+  const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
+  const [showMoreInfo, setShowMoreInfo] = useState(false);
+
+  // Event data
+  const event = {
+    id: id,
+    title: 'Ultra Music Festival',
+    subtitle: 'World\'s Premier Electronic Music Festival',
+    venue: 'Bayfront Park',
+    venueAddress: '301 Biscayne Blvd, Miami, FL 33132',
+    location: 'Miami, FL',
+    date: '2025-03-28',
+    time: '2:00 PM',
+    endDate: '2025-03-30',
+    endTime: '2:00 AM',
+    doorsOpen: '1:00 PM',
+    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=400&fit=crop',
+    category: 'Electronic',
+    ageRestriction: '18+',
+    capacity: 50000,
+    sold: 35000,
+    rating: 4.8,
+    totalReviews: 2847,
+```
+
+### File: ../frontend/consumer-app/src/app/page.tsx
+```typescript
+'use client';
+import { useState, useEffect } from 'react';
+import {
+  Box,
+  Typography,
+  Grid,
+  Button,
+  TextField,
+  InputAdornment,
+  Container,
+  Card,
+  CardMedia,
+  CardContent,
+  Chip,
+  Stack,
+  IconButton,
+  Paper,
+  Tab,
+  Tabs,
+} from '@mui/material';
+import {
+  Search,
+  LocationOn,
+  CalendarToday,
+  FavoriteBorder,
+  Favorite,
+  LocalFireDepartment,
+} from '@mui/icons-material';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEventsStore } from '@/store/events-store';
+
+export default function HomePage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(searchParams?.get('search') || '');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [favoriteEvents, setFavoriteEvents] = useState<Set<string>>(new Set());
+
+  const { events, featured, fetchEvents } = useEventsStore();
+
+  useEffect(() => {
+    fetchEvents();
+  }, [fetchEvents]);
+
+  const categories = [
+    { id: 'all', name: 'All Events', icon: '🎵' },
+    { id: 'Electronic', name: 'Electronic', icon: '🎧' },
+    { id: 'Hip-Hop', name: 'Hip-Hop', icon: '🎤' },
+    { id: 'Pop', name: 'Pop', icon: '⭐' },
+    { id: 'Latin', name: 'Latin', icon: '🌟' },
+  ];
+
+  const filteredEvents = events.filter(event => {
+    const matchesSearch = !searchQuery || 
+      event.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      event.artist.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      event.venue.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesCategory = selectedCategory === 'all' || event.category === selectedCategory;
+    
+    return matchesSearch && matchesCategory;
+  });
+
+  const toggleFavorite = (eventId: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const newFavorites = new Set(favoriteEvents);
+    if (newFavorites.has(eventId)) {
+      newFavorites.delete(eventId);
+    } else {
+      newFavorites.add(eventId);
+    }
+    setFavoriteEvents(newFavorites);
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+  };
+
+  const handleEventClick = (eventId: string) => {
+    router.push(`/events/${eventId}`);
+  };
+
+  const formatPrice = (price: number) => {
+    return `$${price}`;
+  };
+
+  const getSoldPercentage = (sold: number, capacity: number) => {
+    return Math.round((sold / capacity) * 100);
+  };
+
+  return (
+    <Box>
+      {/* Hero Section */}
+      <Box
+        sx={{
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          color: 'white',
+          py: { xs: 6, md: 8 },
+          pb: { xs: 12, md: 16 },
+```
+

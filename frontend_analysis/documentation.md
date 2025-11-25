@@ -1,0 +1,21 @@
+## Documentation Found
+/home/kevin/TicketToken-Ultimate/README.md
+/home/kevin/TicketToken-Ultimate/docs/tickettoken_summary_20250621.md
+/home/kevin/TicketToken-Ultimate/mobile/consumer-app/README.md
+/home/kevin/TicketToken-Ultimate/mobile/venue-app/README.md
+/home/kevin/TicketToken-Ultimate/frontend/artist-portal/README.md
+/home/kevin/TicketToken-Ultimate/frontend/artist-portal/AUDIT_REPORT.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/is-weakset/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/is-weakset/CHANGELOG.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/motion-dom/LICENSE.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/available-typed-arrays/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/available-typed-arrays/CHANGELOG.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/is-data-view/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/is-data-view/CHANGELOG.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/is-negative-zero/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/is-negative-zero/CHANGELOG.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/side-channel/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/side-channel/CHANGELOG.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/@react-stately/flags/README.md
+/home/kevin/TicketToken-Ultimate/frontend/venue-dashboard/admin-panel/node_modules/@react-stately/utils/README.md

@@ -1,0 +1,35 @@
+// Instructions to fix button handlers:
+
+1. In app/events/page.tsx, add these handlers:
+
+const handleAcceptInvitation = (invitationId: string) => {
+  alert(`✅ Invitation accepted! The venue will be notified and you'll receive a contract to sign.`);
+};
+
+const handleDeclineInvitation = (invitationId: string) => {
+  alert(`❌ Invitation declined. The venue will be notified.`);
+};
+
+// Then update the buttons:
+<button 
+  onClick={() => handleAcceptInvitation(invitation.id)}
+  className="flex-1 px-3 py-2 bg-green-600 text-white rounded text-sm hover:bg-green-700"
+>
+  Accept
+</button>
+
+2. In event-wizard.tsx, update Save Draft:
+
+const saveDraft = () => {
+  alert('💾 Event draft saved successfully!\n\nYou can continue editing later.');
+};
+
+<button onClick={saveDraft}>Save Draft</button>
+
+3. In event-wizard.tsx, update Create Event:
+
+const createEvent = () => {
+  alert('🎉 Event created successfully!\n\nYour event is now live and accepting ticket sales.');
+};
+
+<button onClick={createEvent}>Create Event</button>

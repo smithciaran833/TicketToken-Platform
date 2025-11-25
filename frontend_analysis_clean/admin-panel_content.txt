@@ -1,0 +1,243 @@
+## admin-panel Key File Contents
+### File: ../frontend/admin-panel/src/app/support/page.tsx
+```typescript
+'use client'
+
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
+import Sidebar from '@/components/layout/Sidebar'
+import {
+  HelpCircle,
+  MessageSquare,
+  Clock,
+  User,
+  AlertTriangle,
+  CheckCircle,
+  AlertCircle,
+  Info,
+  Search,
+  Filter,
+  Download,
+  Tag,
+  Calendar,
+  ArrowUp,
+  ArrowDown,
+  MoreVertical,
+  Eye,
+  Edit,
+  Trash2,
+  Users,
+  Building2,
+  CreditCard,
+  Shield,
+  Settings,
+  RefreshCw,
+  UserCheck
+} from 'lucide-react'
+
+interface SupportTicket {
+  id: string
+  subject: string
+  description: string
+  status: 'open' | 'in-progress' | 'resolved' | 'closed'
+  priority: 'low' | 'medium' | 'high' | 'urgent'
+  category: 'technical' | 'billing' | 'account' | 'venue' | 'security' | 'general'
+  submittedBy: string
+  assignedTo?: string
+  createdAt: string
+  updatedAt: string
+  responseTime?: string
+  resolutionTime?: string
+}
+
+export default function SupportPage() {
+  const [searchQuery, setSearchQuery] = useState('')
+  const [filterStatus, setFilterStatus] = useState('all')
+  const [filterPriority, setFilterPriority] = useState('all')
+  const [timeRange, setTimeRange] = useState('7d')
+
+  const supportTickets: SupportTicket[] = [
+    {
+      id: 'TICK-001',
+      subject: 'Payment processing error on venue dashboard',
+      description: 'Unable to process payments through Stripe integration. Error occurs consistently.',
+      status: 'in-progress',
+      priority: 'high',
+      category: 'billing',
+      submittedBy: 'Electric Paradise',
+      assignedTo: 'Sarah Johnson',
+      createdAt: '2024-01-15T10:30:00Z',
+      updatedAt: '2024-01-15T14:20:00Z',
+      responseTime: '45m'
+    },
+    {
+      id: 'TICK-002',
+      subject: 'Unable to create new event',
+      description: 'Getting validation errors when trying to create a new event. All required fields are filled.',
+      status: 'open',
+      priority: 'medium',
+      category: 'technical',
+      submittedBy: 'Miami Beach Club',
+      createdAt: '2024-01-15T09:15:00Z',
+      updatedAt: '2024-01-15T09:15:00Z'
+    },
+    {
+      id: 'TICK-003',
+      subject: 'Account verification pending for 48 hours',
+      description: 'Submitted all required documentation but account is still pending verification.',
+      status: 'resolved',
+      priority: 'medium',
+      category: 'account',
+      submittedBy: 'Sound Factory',
+      assignedTo: 'Mike Chen',
+      createdAt: '2024-01-14T16:45:00Z',
+      updatedAt: '2024-01-15T11:30:00Z',
+      responseTime: '2h 15m',
+      resolutionTime: '18h 45m'
+    },
+    {
+      id: 'TICK-004',
+      subject: 'Suspicious login attempts detected',
+      description: 'Multiple failed login attempts from different IP addresses. Need security review.',
+      status: 'open',
+      priority: 'urgent',
+```
+
+### File: ../frontend/admin-panel/src/app/dashboard/page.tsx
+```typescript
+'use client'
+
+import React, { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import Sidebar from '@/components/layout/Sidebar'
+import {
+  Activity,
+  AlertTriangle,
+  TrendingUp,
+  TrendingDown,
+  Users,
+  DollarSign,
+  Building2,
+  Shield,
+  Bell,
+  RefreshCw,
+  Settings,
+  Eye,
+  ArrowUp,
+  ArrowDown,
+  Clock,
+  MapPin,
+  Zap,
+  Target,
+  Server,
+  Database,
+  Wifi,
+  CheckCircle,
+  XCircle,
+  AlertCircle,
+  Info,
+  Calendar,
+  CreditCard,
+  Globe,
+  BarChart3,
+  PieChart,
+  LineChart,
+  Gauge,
+  Radio,
+  Crosshair,
+  Flag,
+  Hash,
+  Phone,
+  Mail,
+  FileText,
+  Download,
+  ExternalLink,
+  Play,
+  Pause,
+  Square,
+  MoreVertical
+} from 'lucide-react'
+
+interface PlatformMetric {
+  title: string
+  value: string | number
+  change: string
+  trend: 'up' | 'down' | 'neutral'
+  icon: any
+  color: string
+  subtitle?: string
+  status?: 'healthy' | 'warning' | 'critical'
+}
+
+interface CriticalAlert {
+  id: string
+  type: 'security' | 'financial' | 'system' | 'operational'
+  severity: 'critical' | 'high' | 'medium'
+  title: string
+  description: string
+  timestamp: string
+  status: 'active' | 'investigating' | 'resolved'
+  impact: string
+  assignedTo?: string
+  estimatedResolution?: string
+}
+
+interface SystemStatus {
+  service: string
+  status: 'operational' | 'degraded' | 'outage' | 'maintenance'
+  uptime: string
+  responseTime: string
+  lastCheck: string
+  region: string
+}
+
+interface RecentActivity {
+  id: string
+  type: 'user' | 'financial' | 'security' | 'venue' | 'system'
+  action: string
+  detail: string
+  timestamp: string
+  severity?: 'info' | 'warning' | 'error'
+  userId?: string
+  value?: number
+}
+
+interface PerformanceMetric {
+  name: string
+  current: number
+```
+
+### File: ../frontend/admin-panel/src/app/system/page.tsx
+```typescript
+'use client'
+
+import React from 'react'
+import AdminSidebar from '@/components/layout/AdminSidebar'
+
+export default function System() {
+  return (
+    <div className="flex min-h-screen bg-gray-50">
+      <AdminSidebar />
+      
+      <div className="flex-1 ml-72">
+        <div className="bg-white border-b border-gray-200 px-6 py-4">
+          <h1 className="text-2xl font-bold text-gray-900">System Management</h1>
+          <p className="text-gray-600">Comprehensive system administration and oversight</p>
+        </div>
+        
+        <div className="p-6">
+          <div className="bg-white rounded-lg border border-gray-200 p-12 text-center">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+              System Module Coming Soon
+            </h2>
+            <p className="text-gray-600">
+              This section will contain comprehensive system management tools.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+

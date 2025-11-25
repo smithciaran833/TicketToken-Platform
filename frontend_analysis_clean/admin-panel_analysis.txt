@@ -1,0 +1,67 @@
+## admin-panel Frontend Analysis
+=================================
+
+✅ Found: ../frontend/admin-panel
+
+### PAGES/ROUTES:
+../frontend/admin-panel/src/app/support/page.tsx
+../frontend/admin-panel/src/app/dashboard/page.tsx
+../frontend/admin-panel/src/app/system/page.tsx
+../frontend/admin-panel/src/app/venues/page.tsx
+../frontend/admin-panel/src/app/page.tsx
+../frontend/admin-panel/src/app/users/page.tsx
+../frontend/admin-panel/src/app/analytics/page.tsx
+../frontend/admin-panel/src/app/settings/page.tsx
+../frontend/admin-panel/src/app/security/page.tsx
+../frontend/admin-panel/src/app/layout.tsx
+../frontend/admin-panel/src/app/financial/page.tsx
+../frontend/admin-panel/.next/types/app/support/page.ts
+../frontend/admin-panel/.next/types/app/dashboard/page.ts
+../frontend/admin-panel/.next/types/app/layout.ts
+../frontend/admin-panel/.next/types/app/venues/page.ts
+../frontend/admin-panel/.next/types/app/users/page.ts
+../frontend/admin-panel/.next/types/app/analytics/page.ts
+../frontend/admin-panel/.next/types/app/page.ts
+../frontend/admin-panel/.next/types/app/settings/page.ts
+../frontend/admin-panel/.next/types/app/security/page.ts
+
+### COMPONENTS:
+../frontend/admin-panel/src/components/layout/Sidebar.tsx
+../frontend/admin-panel/src/components/layout/AdminSidebar.tsx
+../frontend/admin-panel/src/components/ui/Table.tsx
+../frontend/admin-panel/src/components/ui/Alert.tsx
+../frontend/admin-panel/src/components/ui/PageHeader.tsx
+../frontend/admin-panel/src/components/ui/StatusBadge.tsx
+../frontend/admin-panel/src/components/ui/Button.tsx
+../frontend/admin-panel/src/components/ui/MetricCard.tsx
+../frontend/admin-panel/src/components/ui/Card.tsx
+
+### DASHBOARD/ANALYTICS FILES:
+../frontend/admin-panel/src/components/charts
+../frontend/admin-panel/src/app/dashboard
+../frontend/admin-panel/src/app/analytics
+../frontend/admin-panel/src/pages/dashboard
+../frontend/admin-panel/src/pages/analytics
+../frontend/admin-panel/.next/static/chunks/app/dashboard
+../frontend/admin-panel/.next/static/chunks/app/analytics
+../frontend/admin-panel/.next/server/app/dashboard
+../frontend/admin-panel/.next/server/app/analytics
+../frontend/admin-panel/.next/types/app/dashboard
+../frontend/admin-panel/.next/types/app/analytics
+
+### DEPENDENCIES:
+React/UI dependencies:
+    "dev": "next dev --port 3002",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+    "lucide-react": "^0.523.0",
+    "next": "15.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint-config-next": "15.3.4",
+    "tailwindcss": "^3.4.0",
+
+

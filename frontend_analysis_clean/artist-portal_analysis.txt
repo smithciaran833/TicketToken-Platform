@@ -1,0 +1,93 @@
+## artist-portal Frontend Analysis
+=================================
+
+✅ Found: ../frontend/artist-portal
+
+### PAGES/ROUTES:
+../frontend/artist-portal/app/dashboard/page.tsx
+../frontend/artist-portal/app/account/page.tsx
+../frontend/artist-portal/app/events/request/page.tsx
+../frontend/artist-portal/app/events/page.tsx
+../frontend/artist-portal/app/events/create/page.tsx
+../frontend/artist-portal/app/help/page.tsx
+../frontend/artist-portal/app/content/page.tsx
+../frontend/artist-portal/app/page.tsx
+../frontend/artist-portal/app/settings/page.tsx
+../frontend/artist-portal/app/layout.tsx
+../frontend/artist-portal/app/not-found.tsx
+../frontend/artist-portal/app/fans/page.tsx
+../frontend/artist-portal/app/marketing/page.tsx
+../frontend/artist-portal/app/marketing/campaigns/create/page.tsx
+../frontend/artist-portal/app/revenue/page.tsx
+../frontend/artist-portal/~/tickettoken-consumer-app/tickettoken-consumer/tickettoken-venue-portal/src/components/layout/VenueLayout.tsx
+../frontend/artist-portal/~/tickettoken-consumer-app/tickettoken-consumer/tickettoken-venue-portal/src/pages/index.tsx
+
+### COMPONENTS:
+../frontend/artist-portal/components/layout/sidebar.tsx
+../frontend/artist-portal/components/layout/header.tsx
+../frontend/artist-portal/components/events/tiers/tier-form-modal.tsx
+../frontend/artist-portal/components/events/tiers/tier-card.tsx
+../frontend/artist-portal/components/events/wizard/step1-basic-info.tsx
+../frontend/artist-portal/components/events/wizard/step2-date-venue.tsx
+../frontend/artist-portal/components/events/wizard/event-wizard.tsx
+../frontend/artist-portal/components/events/wizard/step3-ticket-tiers.tsx
+../frontend/artist-portal/components/tables/events-table.tsx
+../frontend/artist-portal/components/ui/metric-card.tsx
+../frontend/artist-portal/components/ui/color-picker.tsx
+../frontend/artist-portal/components/charts/revenue-timeline.tsx
+../frontend/artist-portal/components/widgets/fan-insights.tsx
+../frontend/artist-portal/~/tickettoken-consumer-app/tickettoken-consumer/tickettoken-venue-portal/src/components/layout/VenueLayout.tsx
+
+### DASHBOARD/ANALYTICS FILES:
+../frontend/artist-portal/components/content/analytics
+../frontend/artist-portal/components/ui/metric-card.tsx
+../frontend/artist-portal/components/charts
+../frontend/artist-portal/components/fans/charts
+../frontend/artist-portal/components/fans/analytics
+../frontend/artist-portal/components/marketing/analytics
+../frontend/artist-portal/components/revenue/charts
+../frontend/artist-portal/lib/mock-data/marketing-analytics.ts
+../frontend/artist-portal/lib/mock-data/fan-analytics.ts
+../frontend/artist-portal/lib/mock-data/revenue-analytics.ts
+../frontend/artist-portal/lib/types/marketing-analytics.ts
+../frontend/artist-portal/lib/types/fan-analytics.ts
+../frontend/artist-portal/lib/types/revenue-analytics.ts
+../frontend/artist-portal/app/dashboard
+../frontend/artist-portal/app/events/analytics
+../frontend/artist-portal/app/api/analytics
+../frontend/artist-portal/.next/static/chunks/app_dashboard_page_tsx_0c2c7947._.js
+../frontend/artist-portal/.next/static/chunks/node_modules_recharts_es6_acb0f0ef._.js
+../frontend/artist-portal/.next/static/chunks/app_dashboard_page_tsx_d9daa9d8._.js
+../frontend/artist-portal/.next/static/chunks/app_dashboard_page_tsx_44248668._.js
+../frontend/artist-portal/.next/static/chunks/node_modules_recharts_es6_acb0f0ef._.js.map
+../frontend/artist-portal/.next/server/app/dashboard
+../frontend/artist-portal/.next/server/chunks/ssr/node_modules_recharts_es6_bdf37a24._.js.map
+../frontend/artist-portal/.next/server/chunks/ssr/node_modules_recharts_es6_bdf37a24._.js
+../frontend/artist-portal/~/tickettoken-consumer-app/tickettoken-consumer/tickettoken-venue-portal/src/components/charts
+../frontend/artist-portal/~/tickettoken-consumer-app/tickettoken-consumer/tickettoken-venue-portal/src/pages/dashboard
+../frontend/artist-portal/~/tickettoken-consumer-app/tickettoken-consumer/tickettoken-venue-portal/src/pages/analytics
+
+### DEPENDENCIES:
+React/UI dependencies:
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+    "@headlessui/react": "^2.2.4",
+    "@tanstack/react-query": "^5.81.2",
+    "lucide-react": "^0.523.0",
+    "next": "15.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.58.1",
+    "react-hot-toast": "^2.5.2",
+    "recharts": "^3.0.0",
+    "tailwind-merge": "^3.3.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint-config-next": "15.3.4",
+    "prettier-plugin-tailwindcss": "^0.6.13",
+    "tailwindcss": "^4",
+
+
