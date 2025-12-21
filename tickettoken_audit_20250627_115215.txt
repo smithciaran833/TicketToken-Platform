@@ -1,6 +1,0 @@
-TicketToken Security Audit Report
-Generated: Fri Jun 27 11:52:15 EDT 2025
-=========================================
-==============================
-✅ Project root found at: .
-❌ Node.js project config missing: package.json

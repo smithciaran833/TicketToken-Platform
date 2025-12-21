@@ -1,0 +1,11 @@
+{
+  "/dashboard/page": "app/dashboard/page.js",
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/support/page": "app/support/page.js",
+  "/security/page": "app/security/page.js",
+  "/analytics/page": "app/analytics/page.js",
+  "/financial/page": "app/financial/page.js",
+  "/users/page": "app/users/page.js",
+  "/venues/page": "app/venues/page.js"
+}

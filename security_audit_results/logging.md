@@ -1,3 +1,0 @@
-# 📝 Logging & Monitoring
-
-## Logging Configuration
