@@ -1,0 +1,12 @@
+
+💡 RECOMMENDATIONS FOR FIXING addToCart ERROR:
+==============================================
+1. Check if you have a CartContext or CartProvider
+2. Verify addToCart is exported from the context/store
+3. Ensure the component is wrapped with the cart provider
+4. Import addToCart in the events/[id]/page.tsx file
+
+Common patterns to look for:
+- useCart() hook that returns { addToCart }
+- CartContext.Provider wrapping your app
+- Import statement like: import { addToCart } from '@/context/CartContext'

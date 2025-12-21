@@ -1,0 +1,294 @@
+'use client';
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  Typography,
+  Box,
+  Chip,
+  IconButton,
+  Avatar,
+  AvatarGroup,
+  LinearProgress,
+} from '@mui/material';
+import { 
+  FavoriteOutlined, 
+  LocationOn, 
+  CalendarToday,
+  Star,
+} from '@mui/icons-material';
+import { format, parseISO } from 'date-fns';
+import Link from 'next/link';
+
+interface Event {
+  id: string;
+  title: string;
+  artist: string;
+  venue: string;
+  location: string;
+  date: string;
+  time: string;
+  price: number;
+  image: string;
+  category: string;
+  capacity: number;
+  sold: number;
+  tier: string;
+}
+
+interface EventCardProps {
+  event: Event;
+  onClick?: () => void;
+}
+
+export function EventCard({ event, onClick }: EventCardProps) {
+  const soldPercentage = (event.sold / event.capacity) * 100;
+  const isAlmostSoldOut = soldPercentage > 85;
+  const isSoldOut = soldPercentage >= 100;
+  const isPopular = soldPercentage > 60;
+
+  // Generate consistent data based on event ID (no Math.random())
+  const eventIdNum = parseInt(event.id, 10) || 1;
+  const friendsGoingCount = 15 + (eventIdNum * 7) % 50;
+  const rating = (4.2 + (eventIdNum * 0.1) % 0.8).toFixed(1);
+
+  // Mock friend avatars - consistent based on event ID
+  const friendsGoing = [
+    `https://i.pravatar.cc/150?img=${(eventIdNum % 70) + 1}`,
+    `https://i.pravatar.cc/150?img=${((eventIdNum + 1) % 70) + 1}`,
+    `https://i.pravatar.cc/150?img=${((eventIdNum + 2) % 70) + 1}`,
+  ];
+
+  return (
+    <Link href={`/events/${event.id}`} style={{ textDecoration: 'none' }}>
+      <Card
+        sx={{
+          cursor: 'pointer',
+          transition: 'all 0.3s ease',
+          position: 'relative',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          '&:hover': {
+            transform: 'translateY(-8px)',
+            boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
+            '& .event-image': {
+              transform: 'scale(1.05)',
+            },
+          },
+        }}
+      >
+        <Box sx={{ position: 'relative', overflow: 'hidden' }}>
+          <CardMedia
+            component="img"
+            height="200"
+            image={event.image}
+            alt={event.title}
+            className="event-image"
+            sx={{
+              objectFit: 'cover',
+              transition: 'transform 0.3s ease',
+              filter: isSoldOut ? 'grayscale(100%)' : 'none',
+            }}
+          />
+          
+          {/* Status badges */}
+          {isPopular && !isSoldOut && (
+            <Chip
+              label="🔥 Popular"
+              size="small"
+              sx={{
+                position: 'absolute',
+                top: 12,
+                left: 12,
+                backgroundColor: 'rgba(236, 72, 153, 0.9)',
+                color: 'white',
+                fontWeight: 600,
+                backdropFilter: 'blur(8px)',
+              }}
+            />
+          )}
+
+          {isAlmostSoldOut && !isSoldOut && (
+            <Chip
+              label="Almost Sold Out"
+              size="small"
+              sx={{
+                position: 'absolute',
+                top: 12,
+                left: 12,
+                backgroundColor: 'rgba(245, 158, 11, 0.9)',
+                color: 'white',
+                fontWeight: 600,
+              }}
+            />
+          )}
+
+          {isSoldOut && (
+            <Chip
+              label="Sold Out"
+              size="small"
+              sx={{
+                position: 'absolute',
+                top: 12,
+                left: 12,
+                backgroundColor: 'rgba(239, 68, 68, 0.9)',
+                color: 'white',
+                fontWeight: 600,
+              }}
+            />
+          )}
+
+          {/* Heart button */}
+          <IconButton
+            sx={{
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              backgroundColor: 'rgba(255, 255, 255, 0.9)',
+              '&:hover': { 
+                backgroundColor: 'white',
+                transform: 'scale(1.1)',
+              },
+            }}
+            size="small"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              console.log('Added to favorites');
+            }}
+          >
+            <FavoriteOutlined fontSize="small" />
+          </IconButton>
+
+          {/* Price badge */}
+          <Box
+            sx={{
+              position: 'absolute',
+              bottom: -16,
+              right: 16,
+              backgroundColor: '#10b981',
+              color: 'white',
+              borderRadius: 2,
+              px: 2,
+              py: 1,
+              fontWeight: 700,
+              fontSize: '1.1rem',
+              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)',
+              zIndex: 2,
+            }}
+          >
+            ${event.price}
+          </Box>
+        </Box>
+
+        <CardContent sx={{ p: 3, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+          {/* Category */}
+          <Chip
+            label={event.category}
+            size="small"
+            variant="outlined"
+            sx={{
+              mb: 2,
+              alignSelf: 'flex-start',
+              borderColor: '#6366f1',
+              color: '#6366f1',
+              fontWeight: 500,
+            }}
+          />
+
+          {/* Event title */}
+          <Typography 
+            variant="h6" 
+            component="h3" 
+            sx={{ 
+              mb: 1, 
+              fontWeight: 700,
+              lineHeight: 1.3,
+              minHeight: '2.6em',
+              color: 'text.primary',
+            }}
+          >
+            {event.title}
+          </Typography>
+
+          {/* Artist */}
+          <Typography 
+            variant="body1" 
+            sx={{ 
+              mb: 2, 
+              color: 'text.secondary',
+              fontWeight: 500,
+            }}
+          >
+            {event.artist}
+          </Typography>
+
+          {/* Location */}
+          <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
+            <LocationOn fontSize="small" sx={{ color: 'text.secondary', mr: 0.5 }} />
+            <Typography variant="body2" color="text.secondary">
+              {event.venue}, {event.location}
+            </Typography>
+          </Box>
+
+          {/* Date */}
+          <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
+            <CalendarToday fontSize="small" sx={{ color: 'text.secondary', mr: 0.5 }} />
+            <Typography variant="body2" color="text.secondary">
+              {format(parseISO(event.date), 'MMM d, yyyy')} • {event.time}
+            </Typography>
+          </Box>
+
+          {/* Progress bar */}
+          <Box sx={{ mb: 3 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+              <Typography variant="caption" color="text.secondary">
+                {event.sold.toLocaleString()} / {event.capacity.toLocaleString()} sold
+              </Typography>
+              <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                {Math.round(soldPercentage)}%
+              </Typography>
+            </Box>
+            <LinearProgress
+              variant="determinate"
+              value={soldPercentage}
+              sx={{
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                '& .MuiLinearProgress-bar': {
+                  borderRadius: 3,
+                  background: soldPercentage > 85 
+                    ? 'linear-gradient(90deg, #f59e0b 0%, #ef4444 100%)'
+                    : 'linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%)',
+                },
+              }}
+            />
+          </Box>
+
+          {/* Bottom section */}
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 'auto' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <AvatarGroup max={3} sx={{ '& .MuiAvatar-root': { width: 28, height: 28 } }}>
+                {friendsGoing.map((avatar, index) => (
+                  <Avatar key={index} src={avatar} sx={{ width: 28, height: 28 }} />
+                ))}
+              </AvatarGroup>
+              <Typography variant="caption" color="text.secondary">
+                +{friendsGoingCount} going
+              </Typography>
+            </Box>
+
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              <Star fontSize="small" sx={{ color: '#fbbf24' }} />
+              <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                {rating}
+              </Typography>
+            </Box>
+          </Box>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}

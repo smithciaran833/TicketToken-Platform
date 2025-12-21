@@ -1,0 +1,732 @@
+import { useCartStore } from "@/store/cart-store";
+'use client';
+import { useRouter } from "next/navigation";
+import { useState, use } from 'react';
+import {
+  Box,
+  Typography,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Avatar,
+  AvatarGroup,
+  Container,
+  Stack,
+  IconButton,
+  LinearProgress,
+  Paper,
+  Collapse,
+  Alert,
+  Grid,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+} from '@mui/material';
+import {
+  FavoriteOutlined,
+  Share,
+  LocationOn,
+  CalendarToday,
+  People,
+  Star,
+  CheckCircle,
+  Security,
+  Add,
+  Remove,
+  ExpandMore,
+  ExpandLess,
+  AccessTime,
+  DirectionsCar,
+  Train,
+  Warning,
+  MusicNote,
+  PlaceOutlined,
+  Phone,
+  Email,
+  Map,
+  MoneyOff,
+  ShoppingCart,
+  EventAvailable,
+} from '@mui/icons-material';
+
+interface TicketTier {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  perks: string[];
+  available: number;
+  total: number;
+  color: string;
+}
+
+interface Artist {
+  name: string;
+  genre: string;
+  stage: string;
+  time: string;
+  image: string;
+  isHeadliner: boolean;
+  bio: string;
+}
+
+export default function EventDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const router = useRouter();
+  const [selectedTier, setSelectedTier] = useState<string | null>(null);
+  const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
+  const [showMoreInfo, setShowMoreInfo] = useState(false);
+
+  // Event data
+  const event = {
+    id: id,
+    title: 'Ultra Music Festival',
+    subtitle: 'World\'s Premier Electronic Music Festival',
+    venue: 'Bayfront Park',
+    venueAddress: '301 Biscayne Blvd, Miami, FL 33132',
+    location: 'Miami, FL',
+    date: '2025-03-28',
+    time: '2:00 PM',
+    endDate: '2025-03-30',
+    endTime: '2:00 AM',
+    doorsOpen: '1:00 PM',
+    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=400&fit=crop',
+    category: 'Electronic',
+    ageRestriction: '18+',
+    capacity: 50000,
+    sold: 35000,
+    rating: 4.8,
+    totalReviews: 2847,
+    duration: '3 Days',
+    venueCapacity: '55,000',
+    organizer: 'Ultra Music Festival',
+    description: 'Ultra Music Festival returns to Miami for its 26th edition, bringing the world\'s biggest electronic music stars to Bayfront Park. Experience three unforgettable days of cutting-edge music, stunning visual production, and the electric energy that only Ultra can deliver.',
+    contact: {
+      phone: '+1 (305) 555-ULTRA',
+      email: 'info@ultramusicfestival.com',
+      website: 'ultramusicfestival.com'
+    }
+  };
+
+  const ticketTiers: TicketTier[] = [
+    {
+      id: 'ga',
+      name: 'General Admission',
+      price: 150,
+      description: '3-day festival pass',
+      perks: ['Access to all main stages', 'Food & beverage vendors', 'Merchandise booths', 'Free WiFi', 'Re-entry allowed'],
+      available: 5240,
+      total: 30000,
+      color: '#6366f1'
+    },
+    {
+      id: 'vip',
+      name: 'VIP Experience',
+      price: 350,
+      description: 'Premium festival experience',
+      perks: ['All GA benefits', 'VIP viewing areas', 'Dedicated bar & food', 'VIP restrooms', 'Express entry', 'Complimentary drinks'],
+      available: 890,
+      total: 5000,
+      color: '#f59e0b'
+    },
+    {
+      id: 'ultra-vip',
+      name: 'Ultra VIP',
+      price: 750,
+      description: 'Ultimate luxury experience',
+      perks: ['All VIP benefits', 'Artist meet & greet', 'Backstage tours', 'Premium dining', 'Private restrooms', 'VIP parking'],
+      available: 127,
+      total: 500,
+      color: '#ec4899'
+    }
+  ];
+
+  const artists: Artist[] = [
+    { 
+      name: 'Tiësto', 
+      genre: 'Trance/Progressive', 
+      stage: 'Main Stage', 
+      time: 'Sat 11:00 PM', 
+      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: true,
+      bio: 'Dutch DJ and record producer, voted #1 DJ in the world by DJ Magazine.'
+    },
+    { 
+      name: 'Calvin Harris', 
+      genre: 'Future House', 
+      stage: 'Main Stage', 
+      time: 'Sun 10:30 PM', 
+      image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: true,
+      bio: 'Scottish DJ, producer, and songwriter behind hits like "Feel So Close" and "Summer".'
+    },
+    { 
+      name: 'David Guetta', 
+      genre: 'Progressive House', 
+      stage: 'Main Stage', 
+      time: 'Fri 11:30 PM', 
+      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: true,
+      bio: 'French DJ and music producer, pioneer of EDM with over 50 million records sold.'
+    },
+    { 
+      name: 'Armin van Buuren', 
+      genre: 'Trance', 
+      stage: 'Carl Cox Megastructure', 
+      time: 'Sat 9:00 PM', 
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: false,
+      bio: 'Dutch trance legend, 5-time #1 DJ and host of "A State of Trance" radio show.'
+    },
+    { 
+      name: 'Deadmau5', 
+      genre: 'Progressive House', 
+      stage: 'Live Stage', 
+      time: 'Sun 9:00 PM', 
+      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: false,
+      bio: 'Canadian electronic music producer known for his progressive house music.'
+    },
+    { 
+      name: 'Martin Garrix', 
+      genre: 'Future Bass', 
+      stage: 'Main Stage', 
+      time: 'Fri 10:00 PM', 
+      image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: false,
+      bio: 'Dutch DJ and producer, youngest ever to reach #1 on DJ Mag Top 100.'
+    },
+    { 
+      name: 'Zedd', 
+      genre: 'Electro House', 
+      stage: 'Worldwide Stage', 
+      time: 'Sat 8:00 PM', 
+      image: 'https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: false,
+      bio: 'German-Russian DJ known for electro house music and Grammy-winning hits.'
+    },
+    { 
+      name: 'Skrillex', 
+      genre: 'Dubstep', 
+      stage: 'Carl Cox Megastructure', 
+      time: 'Sun 8:30 PM', 
+      image: 'https://images.unsplash.com/photo-1463453091185-61582044d556?w=120&h=120&fit=crop&crop=face', 
+      isHeadliner: false,
+      bio: 'American DJ and producer, pioneer of dubstep and multiple Grammy winner.'
+    }
+  ];
+
+  const handleQuantityChange = (tierId: string, delta: number) => {
+    setQuantities(prev => ({
+      ...prev,
+      [tierId]: Math.max(0, (prev[tierId] || 0) + delta)
+    }));
+  };
+
+  const calculateTotal = () => {
+    return Object.entries(quantities).reduce((total, [tierId, qty]) => {
+      const tier = ticketTiers.find(t => t.id === tierId);
+      return total + (tier ? tier.price * qty : 0);
+    }, 0);
+  };
+
+  const ticketmasterPrice = calculateTotal() * 1.28;
+  const savings = ticketmasterPrice - calculateTotal();
+  const soldPercentage = (event.sold / event.capacity) * 100;
+
+  return (
+    <Box>
+      {/* Hero Section */}
+      <Box
+        sx={{
+          position: 'relative',
+          height: { xs: 300, md: 400 },
+          backgroundImage: `url(${event.image})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8))',
+            display: 'flex',
+            alignItems: 'flex-end',
+            p: { xs: 2, md: 4 },
+          }}
+        >
+          <Container maxWidth="xl">
+            <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems="flex-end" spacing={2}>
+              <Box>
+                <Stack direction="row" spacing={2} flexWrap="wrap" sx={{ mb: 2 }}>
+                  <Chip label={event.category} sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'white' }} />
+                  <Chip label={event.ageRestriction} sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'white' }} />
+                  <Chip label={event.duration} sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'white' }} />
+                </Stack>
+                
+                <Typography variant="h2" component="h1" sx={{ fontWeight: 800, color: 'white', mb: 1 }}>
+                  {event.title}
+                </Typography>
+                
+                <Typography variant="h6" sx={{ opacity: 0.9, color: 'white', mb: 2 }}>
+                  {event.subtitle}
+                </Typography>
+                
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ mb: 2 }}>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <CalendarToday sx={{ color: 'white' }} />
+                    <Typography color="white">March 28-30, 2025</Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <LocationOn sx={{ color: 'white' }} />
+                    <Typography color="white">{event.venue}, {event.location}</Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <AccessTime sx={{ color: 'white' }} />
+                    <Typography color="white">Doors: {event.doorsOpen}</Typography>
+                  </Stack>
+                </Stack>
+                
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <AvatarGroup max={4}>
+                    <Avatar src="https://i.pravatar.cc/150?img=1" />
+                    <Avatar src="https://i.pravatar.cc/150?img=2" />
+                    <Avatar src="https://i.pravatar.cc/150?img=3" />
+                    <Avatar src="https://i.pravatar.cc/150?img=4" />
+                  </AvatarGroup>
+                  <Typography color="white">2,847 friends going</Typography>
+                  <Stack direction="row" spacing={0.5} alignItems="center">
+                    <Star sx={{ color: '#fbbf24' }} />
+                    <Typography color="white">{event.rating} ({event.totalReviews} reviews)</Typography>
+                  </Stack>
+                </Stack>
+              </Box>
+              
+              <Stack direction="row" spacing={1}>
+                <IconButton
+                  sx={{
+                    bgcolor: 'rgba(255,255,255,0.1)',
+                    color: 'white',
+                    '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' }
+                  }}
+                >
+                  <FavoriteOutlined />
+                </IconButton>
+                <IconButton
+                  sx={{
+                    bgcolor: 'rgba(255,255,255,0.1)',
+                    color: 'white',
+                    '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' }
+                  }}
+                >
+                  <Share />
+                </IconButton>
+              </Stack>
+            </Stack>
+          </Container>
+        </Box>
+      </Box>
+
+      {/* Sticky Ticket Bar */}
+      <Box
+        sx={{
+          position: 'sticky',
+          top: 0,
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid #e5e7eb',
+          zIndex: 1000,
+          py: 2,
+        }}
+      >
+        <Container maxWidth="xl">
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems="center">
+            {/* Price Comparison Alert */}
+            {calculateTotal() > 0 && (
+              <Alert 
+                severity="success" 
+                sx={{ bgcolor: '#f0fdf4', border: '1px solid #22c55e', flex: 1 }}
+                icon={<MoneyOff sx={{ color: '#22c55e' }} />}
+              >
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  Saving ${savings.toFixed(2)} vs Ticketmaster! (${ticketmasterPrice.toFixed(2)} → ${calculateTotal()})
+                </Typography>
+              </Alert>
+            )}
+            
+            <Button
+              variant="contained"
+              size="large"
+              startIcon={<ShoppingCart />}
+              sx={{
+                py: 1.5,
+                px: 4,
+                background: 'linear-gradient(45deg, #6366f1, #8b5cf6)',
+                fontWeight: 600,
+                minWidth: 200,
+              }}
+              onClick={() => {
+              // Add selected tickets to cart
+              Object.entries(quantities).forEach(([tierId, qty]) => {
+                if (qty > 0) {
+                  const tier = ticketTiers.find(t => t.id === tierId);
+                  if (tier) {
+                    addToCart({
+                      tierId: tier.id,
+                      tierName: tier.name,
+                      price: tier.price,
+                      color: tier.color,
+                      eventId: event.id,
+                      eventTitle: event.title,
+                      eventDate: event.date,
+                      eventVenue: event.venue,
+                      eventLocation: event.location,
+                      eventImage: event.image,
+                      maxQuantity: Math.min(tier.available, 10)
+                    }, qty);
+                  }
+                }
+              });
+              
+              if (calculateTotal() > 0) {
+                router.push("/checkout");
+              }
+            }} disabled={calculateTotal() === 0}
+            >
+              {calculateTotal() > 0 ? `Checkout $${calculateTotal()}` : 'Select Tickets'}
+            </Button>
+          </Stack>
+        </Container>
+      </Box>
+
+      {/* Main Content */}
+      <Container maxWidth="xl" sx={{ py: 4 }}>
+        {/* Tickets Section */}
+        <Paper sx={{ p: 4, mb: 4 }}>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 3 }}>
+            <Security color="primary" />
+            <Typography variant="h4" sx={{ fontWeight: 700 }}>
+              Select Tickets - 90% Lower Fees
+            </Typography>
+          </Stack>
+
+          <Box sx={{ mb: 3 }}>
+            <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
+              <Typography variant="body2" color="text.secondary">
+                {event.sold.toLocaleString()} / {event.capacity.toLocaleString()} sold
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {Math.round(soldPercentage)}% sold
+              </Typography>
+            </Stack>
+            <LinearProgress
+              variant="determinate"
+              value={soldPercentage}
+              sx={{
+                height: 8,
+                borderRadius: 4,
+                bgcolor: 'grey.200',
+                '& .MuiLinearProgress-bar': {
+                  borderRadius: 4,
+                  bgcolor: soldPercentage > 85 ? '#ef4444' : soldPercentage > 60 ? '#f59e0b' : '#10b981',
+                }
+              }}
+            />
+          </Box>
+
+          <Grid container spacing={3}>
+            {ticketTiers.map((tier) => (
+              <Grid item xs={12} md={4} key={tier.id}>
+                <Card
+                  sx={{
+                    border: selectedTier === tier.id ? `2px solid ${tier.color}` : '1px solid #e5e7eb',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    height: '100%',
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
+                      boxShadow: '0 12px 30px rgba(0,0,0,0.15)',
+                    }
+                  }}
+                  onClick={() => setSelectedTier(tier.id)}
+                >
+                  <CardContent sx={{ p: 3 }}>
+                    <Stack spacing={2}>
+                      <Box>
+                        <Typography
+                          variant="h5"
+                          sx={{ color: tier.color, fontWeight: 700, mb: 1 }}
+                        >
+                          {tier.name}
+                        </Typography>
+                        <Typography variant="h3" sx={{ fontWeight: 800, mb: 1 }}>
+                          ${tier.price}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                          {tier.description}
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: tier.color, fontWeight: 600 }}>
+                          {tier.available.toLocaleString()} left
+                        </Typography>
+                      </Box>
+
+                      {selectedTier === tier.id && (
+                        <Stack direction="row" alignItems="center" justifyContent="center" spacing={2}>
+                          <IconButton
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleQuantityChange(tier.id, -1);
+                            }}
+                            disabled={!quantities[tier.id]}
+                            sx={{ border: '1px solid #e5e7eb' }}
+                          >
+                            <Remove />
+                          </IconButton>
+                          <Typography variant="h6" sx={{ minWidth: 40, textAlign: 'center', fontWeight: 600 }}>
+                            {quantities[tier.id] || 0}
+                          </Typography>
+                          <IconButton
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleQuantityChange(tier.id, 1);
+                            }}
+                            sx={{ border: '1px solid #e5e7eb' }}
+                          >
+                            <Add />
+                          </IconButton>
+                        </Stack>
+                      )}
+
+                      <Stack spacing={1}>
+                        {tier.perks.slice(0, 3).map((perk, index) => (
+                          <Stack key={index} direction="row" spacing={1} alignItems="center">
+                            <CheckCircle sx={{ fontSize: 18, color: tier.color }} />
+                            <Typography variant="body2">{perk}</Typography>
+                          </Stack>
+                        ))}
+                        {tier.perks.length > 3 && (
+                          <Typography variant="body2" sx={{ color: tier.color, fontWeight: 500 }}>
+                            +{tier.perks.length - 3} more perks
+                          </Typography>
+                        )}
+                      </Stack>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Paper>
+
+        {/* Event Information */}
+        <Paper sx={{ p: 4, mb: 4 }}>
+          <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
+            About This Event
+          </Typography>
+          <Typography variant="body1" sx={{ lineHeight: 1.7, mb: 3, fontSize: '1.1rem' }}>
+            {event.description}
+          </Typography>
+          
+          <Grid container spacing={3}>
+            <Grid item xs={12} sm={6} md={3}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <People sx={{ color: 'text.secondary' }} />
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Capacity</Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>{event.venueCapacity}</Typography>
+                </Box>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <LocationOn sx={{ color: 'text.secondary' }} />
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Venue</Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>{event.venue}</Typography>
+                </Box>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Warning sx={{ color: 'text.secondary' }} />
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Age</Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>{event.ageRestriction}</Typography>
+                </Box>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} sm={6} md={3}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <EventAvailable sx={{ color: 'text.secondary' }} />
+                <Box>
+                  <Typography variant="body2" color="text.secondary">Organizer</Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>{event.organizer}</Typography>
+                </Box>
+              </Stack>
+            </Grid>
+          </Grid>
+        </Paper>
+
+        {/* Artists */}
+        <Paper sx={{ p: 4, mb: 4 }}>
+          <Typography variant="h4" sx={{ mb: 3, fontWeight: 700, color: 'primary.main' }}>
+            🎭 Headlining Artists
+          </Typography>
+          <Grid container spacing={2} sx={{ mb: 4 }}>
+            {artists.filter(artist => artist.isHeadliner).map((artist, index) => (
+              <Grid item xs={12} sm={4} key={index}>
+                <Card sx={{ p: 2, height: '100%', bgcolor: 'grey.50' }}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Avatar 
+                      src={artist.image} 
+                      sx={{ 
+                        width: 60, 
+                        height: 60,
+                        border: '3px solid',
+                        borderColor: 'primary.main'
+                      }} 
+                    />
+                    <Box sx={{ flex: 1 }}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
+                        {artist.name}
+                      </Typography>
+                      <Typography variant="body2" color="primary.main" sx={{ fontWeight: 600, mb: 0.5 }}>
+                        {artist.genre}
+                      </Typography>
+                      <Typography variant="caption" sx={{ mb: 1, lineHeight: 1.4, display: 'block' }}>
+                        {artist.bio}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {artist.stage} • {artist.time}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+
+          <Typography variant="h5" sx={{ mb: 3, fontWeight: 600, color: 'secondary.main' }}>
+            🎵 Supporting Artists
+          </Typography>
+          <Grid container spacing={2}>
+            {artists.filter(artist => !artist.isHeadliner).map((artist, index) => (
+              <Grid item xs={12} sm={6} md={3} key={index}>
+                <Card sx={{ p: 2, height: '100%' }}>
+                  <Stack spacing={1.5} alignItems="center" textAlign="center">
+                    <Avatar src={artist.image} sx={{ width: 60, height: 60 }} />
+                    <Box>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                        {artist.name}
+                      </Typography>
+                      <Typography variant="caption" color="secondary.main" sx={{ fontWeight: 500 }}>
+                        {artist.genre}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                        {artist.stage}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Paper>
+
+        {/* Additional Details - Expandable */}
+        <Paper sx={{ p: 4 }}>
+          <Button
+            onClick={() => setShowMoreInfo(!showMoreInfo)}
+            endIcon={showMoreInfo ? <ExpandLess /> : <ExpandMore />}
+            sx={{ mb: showMoreInfo ? 3 : 0 }}
+          >
+            <Typography variant="h5">
+              {showMoreInfo ? 'Show Less Details' : 'Show Venue & Event Details'}
+            </Typography>
+          </Button>
+
+          <Collapse in={showMoreInfo}>
+            <Grid container spacing={4}>
+              <Grid item xs={12} md={6}>
+                <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
+                  Venue & Getting There
+                </Typography>
+                <Typography sx={{ mb: 2 }}><strong>Address:</strong> {event.venueAddress}</Typography>
+                <Stack spacing={1} sx={{ mb: 2 }}>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <DirectionsCar sx={{ fontSize: 16 }} />
+                    <Typography variant="body2">Parking: $25/day</Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Train sx={{ fontSize: 16 }} />
+                    <Typography variant="body2">Metrorail: 5 min walk</Typography>
+                  </Stack>
+                </Stack>
+                <Button variant="outlined" startIcon={<Map />} fullWidth>
+                  Get Directions
+                </Button>
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
+                  Important Information
+                </Typography>
+                <List>
+                  <ListItem>
+                    <ListItemIcon><Warning color="warning" /></ListItemIcon>
+                    <ListItemText 
+                      primary="Age Restriction" 
+                      secondary="18+ event. Valid ID required." 
+                    />
+                  </ListItem>
+                  <ListItem>
+                    <ListItemIcon><Security color="primary" /></ListItemIcon>
+                    <ListItemText 
+                      primary="Security" 
+                      secondary="Bag checks and metal detectors." 
+                    />
+                  </ListItem>
+                  <ListItem>
+                    <ListItemIcon><CheckCircle color="success" /></ListItemIcon>
+                    <ListItemText 
+                      primary="Re-entry" 
+                      secondary="Re-entry allowed with wristband." 
+                    />
+                  </ListItem>
+                </List>
+              </Grid>
+
+              <Grid item xs={12}>
+                <Typography variant="h6" sx={{ mb: 2, fontWeight: 600 }}>
+                  Contact Information
+                </Typography>
+                <Grid container spacing={3}>
+                  <Grid item xs={12} sm={4}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Phone color="primary" />
+                      <Typography variant="body2">{event.contact.phone}</Typography>
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Email color="primary" />
+                      <Typography variant="body2">{event.contact.email}</Typography>
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <MusicNote color="primary" />
+                      <Typography variant="body2">{event.contact.website}</Typography>
+                    </Stack>
+                  </Grid>
+                </Grid>
+              </Grid>
+            </Grid>
+          </Collapse>
+        </Paper>
+      </Container>
+    </Box>
+  );
+}

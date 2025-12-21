@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .venue-gradient {
+    @apply bg-gradient-to-br from-venue-500 via-venue-600 to-venue-700;
+  }
+  
+  .revenue-card {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-all duration-300;
+  }
+  
+  .metric-card {
+    @apply bg-gradient-to-r from-white to-gray-50 rounded-lg p-4 border border-gray-200 hover:border-venue-300 transition-all duration-200;
+  }
+  
+  .action-button {
+    @apply bg-venue-600 hover:bg-venue-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+  
+  .nav-item {
+    @apply flex items-center px-4 py-3 text-gray-700 hover:bg-venue-50 hover:text-venue-700 rounded-lg transition-all duration-200 cursor-pointer;
+  }
+  
+  .nav-item.active {
+    @apply bg-venue-100 text-venue-800 font-semibold;
+  }
+}
+
+.animate-revenue-up {
+  animation: revenueUp 0.8s ease-out;
+}
+
+@keyframes revenueUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.pulse-success {
+  animation: pulseSuccess 2s infinite;
+}
+
+@keyframes pulseSuccess {
+  0%, 100% { background-color: #10b981; }
+  50% { background-color: #059669; }
+}

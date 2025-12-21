@@ -1,0 +1,28 @@
+/* Theme Override: Red → Purple */
+
+/* Primary button colors */
+.bg-red-600 {
+  background-color: #9333ea !important; /* purple-600 */
+}
+
+.hover\:bg-red-700:hover {
+  background-color: #7c3aed !important; /* purple-700 */
+}
+
+.focus\:ring-red-500:focus {
+  --tw-ring-color: #a855f7 !important; /* purple-500 */
+}
+
+.border-red-500 {
+  border-color: #a855f7 !important; /* purple-500 */
+}
+
+.text-red-600 {
+  color: #9333ea !important; /* purple-600 */
+}
+
+/* Keep critical/danger as red */
+.bg-red-600.critical,
+.bg-red-600[data-severity="critical"] {
+  background-color: #dc2626 !important; /* Keep actual red for alerts */
+}

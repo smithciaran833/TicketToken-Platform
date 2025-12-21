@@ -1,0 +1,13 @@
+// In event-wizard.tsx, replace the Save Draft button onClick:
+
+const saveDraft = () => {
+  alert('✅ Event draft saved successfully!\n\nYou can continue editing later from the Events page.');
+};
+
+// Then use it:
+<button
+  onClick={saveDraft}
+  className="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
+>
+  Save Draft
+</button>

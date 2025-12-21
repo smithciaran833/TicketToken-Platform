@@ -1,0 +1,1752 @@
+🎫 TicketToken Focused Export
+Generated: Mon Jun 30 13:25:57 EDT 2025
+============================================
+
+📁 FILE: src/app/layout.tsx
+----------------------------------------
+'use client';
+import { Inter } from 'next/font/google';
+import { ThemeProvider } from '@mui/material/styles';
+import { CssBaseline } from '@mui/material';
+import { AppLayout } from '@/components/layout/AppLayout';
+import { Footer } from '@/components/layout/Footer';
+import { theme } from '@/lib/theme';
+import './globals.css';
+
+const inter = Inter({ 
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  display: 'swap',
+});
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      </head>
+      <body className={inter.className}>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <AppLayout>
+            {children}
+            <Footer />
+          </AppLayout>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+
+========================================
+
+📁 FILE: src/app/page.tsx
+----------------------------------------
+'use client';
+import { useState, useEffect } from 'react';
+import {
+  Box,
+  Typography,
+  Grid,
+  Button,
+  TextField,
+  InputAdornment,
+  Container,
+  Card,
+  CardMedia,
+  CardContent,
+  Chip,
+  Stack,
+  IconButton,
+  Paper,
+  Tab,
+  Tabs,
+} from '@mui/material';
+import {
+  Search,
+  LocationOn,
+  CalendarToday,
+  FavoriteBorder,
+  Favorite,
+  LocalFireDepartment,
+} from '@mui/icons-material';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEventsStore } from '@/store/events-store';
+
+export default function HomePage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(searchParams?.get('search') || '');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [favoriteEvents, setFavoriteEvents] = useState<Set<string>>(new Set());
+
+  const { events, featured, fetchEvents } = useEventsStore();
+
+  useEffect(() => {
+    fetchEvents();
+  }, [fetchEvents]);
+
+  const categories = [
+    { id: 'all', name: 'All Events', icon: '🎵' },
+    { id: 'Electronic', name: 'Electronic', icon: '🎧' },
+    { id: 'Hip-Hop', name: 'Hip-Hop', icon: '🎤' },
+    { id: 'Pop', name: 'Pop', icon: '⭐' },
+    { id: 'Latin', name: 'Latin', icon: '🌟' },
+  ];
+
+  const filteredEvents = events.filter(event => {
+    const matchesSearch = !searchQuery || 
+      event.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      event.artist.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      event.venue.toLowerCase().includes(searchQuery.toLowerCase());
+    
+    const matchesCategory = selectedCategory === 'all' || event.category === selectedCategory;
+    
+    return matchesSearch && matchesCategory;
+  });
+
+  const toggleFavorite = (eventId: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const newFavorites = new Set(favoriteEvents);
+    if (newFavorites.has(eventId)) {
+      newFavorites.delete(eventId);
+    } else {
+      newFavorites.add(eventId);
+    }
+    setFavoriteEvents(newFavorites);
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+  };
+
+  const handleEventClick = (eventId: string) => {
+    router.push(`/events/${eventId}`);
+  };
+
+  const formatPrice = (price: number) => {
+    return `$${price}`;
+  };
+
+  const getSoldPercentage = (sold: number, capacity: number) => {
+    return Math.round((sold / capacity) * 100);
+  };
+
+  return (
+    <Box>
+      {/* Hero Section */}
+      <Box
+        sx={{
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          color: 'white',
+          py: { xs: 6, md: 8 },
+          pb: { xs: 12, md: 16 },
+          position: 'relative',
+          
+        }}
+      >
+        <Container maxWidth="lg">
+          <Grid container alignItems="center" spacing={4}>
+            <Grid item xs={12} md={8}>
+              <Typography variant="h2" component="h1" sx={{ fontWeight: 800, mb: 2 }}>
+                Discover Amazing Events
+              </Typography>
+              <Typography variant="h6" sx={{ opacity: 0.9, mb: 3, lineHeight: 1.6 }}>
+                Find and book tickets for the hottest concerts, festivals, and shows. 
+                Pay 90% less in fees with blockchain technology.
+              </Typography>
+              
+              {/* Search Bar */}
+              <Paper
+                component="form"
+                onSubmit={handleSearch}
+                sx={{
+                  p: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  borderRadius: 3,
+                  boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                }}
+              >
+                <TextField
+                  fullWidth
+                  placeholder="Search for events, artists, or venues..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  variant="outlined"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Search />
+                      </InputAdornment>
+                    ),
+                    sx: { border: 'none', '& fieldset': { border: 'none' } }
+                  }}
+                />
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="large"
+                  sx={{
+                    ml: 1,
+                    px: 3,
+                    py: 1.5,
+                    borderRadius: 2,
+                    background: 'linear-gradient(45deg, #667eea, #764ba2)',
+                  }}
+                >
+                  Search
+                </Button>
+              </Paper>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Stats Section - MOVED DOWN PROPERLY */}
+      <Container maxWidth="lg" sx={{ mt: 4, mb: 6 }}>
+        <Paper sx={{ borderRadius: 3, boxShadow: '0 8px 32px rgba(0,0,0,0.1)' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center', py: 3 }}>
+            <Box sx={{ textAlign: 'center' }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                90%
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Lower Fees
+              </Typography>
+            </Box>
+            <Box sx={{ textAlign: 'center' }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                {events.length}+
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Events Available
+              </Typography>
+            </Box>
+            <Box sx={{ textAlign: 'center' }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                100%
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Fraud Protected
+              </Typography>
+            </Box>
+            <Box sx={{ textAlign: 'center' }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                24/7
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Support
+              </Typography>
+            </Box>
+          </Box>
+        </Paper>
+      </Container>
+
+      {/* Featured Events */}
+      {featured.length > 0 && (
+        <Container maxWidth="lg" sx={{ py: 6 }}>
+          <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 4 }}>
+            <LocalFireDepartment color="error" />
+            <Typography variant="h4" sx={{ fontWeight: 700 }}>
+              Featured Events
+            </Typography>
+          </Stack>
+          
+          <Grid container spacing={3}>
+            {featured.map((event) => (
+              <Grid item xs={12} md={4} key={event.id}>
+                <Card 
+                  sx={{ 
+                    height: '100%',
+                    transition: 'all 0.3s ease',
+                    cursor: 'pointer',
+                    '&:hover': {
+                      transform: 'translateY(-8px)',
+                      boxShadow: '0 12px 40px rgba(0,0,0,0.15)',
+                    }
+                  }}
+                  onClick={() => handleEventClick(event.id)}
+                >
+                  <Box sx={{ position: 'relative' }}>
+                    <CardMedia
+                      component="img"
+                      height="200"
+                      image={event.image}
+                      alt={event.title}
+                    />
+                    <IconButton
+                      sx={{
+                        position: 'absolute',
+                        top: 8,
+                        right: 8,
+                        bgcolor: 'rgba(255,255,255,0.9)',
+                        '&:hover': { bgcolor: 'white' }
+                      }}
+                      onClick={(e) => toggleFavorite(event.id, e)}
+                    >
+                      {favoriteEvents.has(event.id) ? (
+                        <Favorite color="error" />
+                      ) : (
+                        <FavoriteBorder />
+                      )}
+                    </IconButton>
+                    <Chip
+                      label="Featured"
+                      size="small"
+                      sx={{
+                        position: 'absolute',
+                        top: 8,
+                        left: 8,
+                        bgcolor: 'error.main',
+                        color: 'white',
+                        fontWeight: 600
+                      }}
+                    />
+                  </Box>
+                  <CardContent sx={{ textAlign: 'center' }}>
+                    <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
+                      {event.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                      {event.artist}
+                    </Typography>
+                    
+                    <Stack spacing={1} sx={{ mb: 2 }}>
+                      <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
+                        <CalendarToday sx={{ fontSize: 16, color: 'text.secondary' }} />
+                        <Typography variant="body2">{event.date}</Typography>
+                      </Stack>
+                      <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
+                        <LocationOn sx={{ fontSize: 16, color: 'text.secondary' }} />
+                        <Typography variant="body2">{event.venue}</Typography>
+                      </Stack>
+                    </Stack>
+
+                    <Stack direction="row" justifyContent="center" alignItems="center" spacing={2}>
+                      <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                        From {formatPrice(event.price)}
+                      </Typography>
+                      <Chip
+                        label={`${getSoldPercentage(event.sold, event.capacity)}% sold`}
+                        size="small"
+                        color={getSoldPercentage(event.sold, event.capacity) > 80 ? 'error' : 'success'}
+                      />
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      )}
+
+      {/* Categories */}
+      <Container maxWidth="lg" sx={{ py: 6 }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, mb: 4 }}>
+          Browse by Category
+        </Typography>
+        
+        <Tabs
+          value={selectedCategory}
+          onChange={(_, newValue) => setSelectedCategory(newValue)}
+          variant="scrollable"
+          scrollButtons="auto"
+          sx={{ mb: 4 }}
+        >
+          {categories.map((category) => (
+            <Tab
+              key={category.id}
+              value={category.id}
+              label={
+                <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
+                  <span>{category.icon}</span>
+                  <span>{category.name}</span>
+                </Stack>
+              }
+              sx={{ textTransform: 'none', fontWeight: 600 }}
+            />
+          ))}
+        </Tabs>
+
+        {/* Events Grid */}
+        <Grid container spacing={3} sx={{ pb: 6 }}>
+          {filteredEvents.map((event) => (
+            <Grid item xs={12} sm={6} md={4} lg={3} key={event.id}>
+              <Card 
+                sx={{ 
+                  height: '100%',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    boxShadow: '0 8px 25px rgba(0,0,0,0.15)',
+                  }
+                }}
+                onClick={() => handleEventClick(event.id)}
+              >
+                <Box sx={{ position: 'relative' }}>
+                  <CardMedia
+                    component="img"
+                    height="160"
+                    image={event.image}
+                    alt={event.title}
+                  />
+                  <IconButton
+                    sx={{
+                      position: 'absolute',
+                      top: 8,
+                      right: 8,
+                      bgcolor: 'rgba(255,255,255,0.9)',
+                      '&:hover': { bgcolor: 'white' }
+                    }}
+                    onClick={(e) => toggleFavorite(event.id, e)}
+                  >
+                    {favoriteEvents.has(event.id) ? (
+                      <Favorite color="error" />
+                    ) : (
+                      <FavoriteBorder />
+                    )}
+                  </IconButton>
+                  <Chip
+                    label={event.category}
+                    size="small"
+                    sx={{
+                      position: 'absolute',
+                      top: 8,
+                      left: 8,
+                      bgcolor: 'primary.main',
+                      color: 'white',
+                      fontWeight: 600
+                    }}
+                  />
+                </Box>
+                <CardContent sx={{ p: 2, textAlign: 'center' }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
+                    {event.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    {event.artist}
+                  </Typography>
+                  
+                  <Stack spacing={0.5} sx={{ mb: 2 }}>
+                    <Stack direction="row" spacing={0.5} alignItems="center" justifyContent="center">
+                      <CalendarToday sx={{ fontSize: 14, color: 'text.secondary' }} />
+                      <Typography variant="caption">{event.date}</Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={0.5} alignItems="center" justifyContent="center">
+                      <LocationOn sx={{ fontSize: 14, color: 'text.secondary' }} />
+                      <Typography variant="caption">{event.venue}</Typography>
+                    </Stack>
+                  </Stack>
+
+                  <Stack direction="row" justifyContent="center" alignItems="center" spacing={2}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                      {formatPrice(event.price)}+
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {getSoldPercentage(event.sold, event.capacity)}% sold
+                    </Typography>
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+
+        {filteredEvents.length === 0 && (
+          <Box textAlign="center" py={6}>
+            <Typography variant="h6" color="text.secondary">
+              No events found matching your criteria
+            </Typography>
+            <Button 
+              variant="outlined" 
+              sx={{ mt: 2 }}
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+            >
+              Clear Filters
+            </Button>
+          </Box>
+        )}
+      </Container>
+    </Box>
+  );
+}
+
+========================================
+
+📁 FILE: src/app/events/[id]/page.tsx
+----------------------------------------
+'use client';
+import { useRouter } from "next/navigation";
+import { useState, use } from 'react';
+import { useCartStore } from "@/store/cart-store";
+import {
+  Box,
+  Typography,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Avatar,
+  Container,
+  Stack,
+  IconButton,
+  LinearProgress,
+  Paper,
+  Alert,
+  Grid,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+} from '@mui/material';
+import {
+  FavoriteOutlined,
+  Share,
+  LocationOn,
+  CalendarToday,
+  People,
+  Star,
+  CheckCircle,
+  Security,
+  Add,
+  Remove,
+  MusicNote,
+  ShoppingCart,
+} from '@mui/icons-material';
+
+interface TicketTier {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  perks: string[];
+  available: number;
+  total: number;
+  color: string;
+}
+
+export default function EventDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const router = useRouter();
+  const { addToCart } = useCartStore();
+  
+  const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
+
+  const event = {
+    id: id,
+    title: 'Ultra Music Festival',
+    subtitle: 'World\'s Premier Electronic Music Festival',
+    venue: 'Bayfront Park',
+    location: 'Miami, FL',
+    date: '2025-03-28',
+    time: '2:00 PM',
+    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=400&fit=crop',
+    category: 'Electronic',
+    capacity: 50000,
+    sold: 35000,
+    rating: 4.8,
+  };
+
+  const ticketTiers: TicketTier[] = [
+    {
+      id: 'ga',
+      name: 'General Admission',
+      price: 299,
+      description: '3-day festival pass',
+      perks: ['All stage access', 'Festival grounds'],
+      available: 1250,
+      total: 5000,
+      color: '#10b981'
+    },
+    {
+      id: 'vip',
+      name: 'VIP Experience',
+      price: 699,
+      description: 'Premium experience',
+      perks: ['VIP entrance', 'Premium bar', 'VIP restrooms'],
+      available: 89,
+      total: 500,
+      color: '#f59e0b'
+    }
+  ];
+
+  const handleQuantityChange = (tierId: string, change: number) => {
+    setQuantities(prev => ({
+      ...prev,
+      [tierId]: Math.max(0, Math.min(8, (prev[tierId] || 0) + change))
+    }));
+  };
+
+  const handleAddToCart = (tierId: string) => {
+    const quantity = quantities[tierId] || 1;
+    const tier = ticketTiers.find(t => t.id === tierId);
+    
+    if (tier) {
+      addToCart({
+        tierId: tier.id,
+        tierName: tier.name,
+        price: tier.price,
+        color: tier.color,
+        eventId: event.id,
+        eventTitle: event.title,
+        eventDate: event.date,
+        eventVenue: event.venue,
+        eventLocation: event.location,
+        eventImage: event.image,
+        maxQuantity: tier.available,
+      }, quantity);
+
+      setQuantities(prev => ({ ...prev, [tierId]: 0 }));
+      console.log(`Added ${quantity} ${tier.name} ticket(s) to cart`);
+    }
+  };
+
+  return (
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Box sx={{ mb: 4 }}>
+        <Box
+          sx={{
+            height: 400,
+            borderRadius: 2,
+            overflow: 'hidden',
+            backgroundImage: `url(${event.image})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'flex-end',
+          }}
+        >
+          <Box
+            sx={{
+              background: 'linear-gradient(transparent, rgba(0,0,0,0.8))',
+              width: '100%',
+              p: 4,
+            }}
+          >
+            <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+              <Chip label={event.category} color="primary" />
+              <Stack direction="row" spacing={0.5} alignItems="center">
+                <Star sx={{ color: '#fbbf24', fontSize: 20 }} />
+                <Typography color="white" variant="body2">
+                  {event.rating}
+                </Typography>
+              </Stack>
+            </Stack>
+            
+            <Typography variant="h3" color="white" gutterBottom fontWeight="bold">
+              {event.title}
+            </Typography>
+            <Typography variant="h6" color="white" sx={{ opacity: 0.9 }}>
+              {event.subtitle}
+            </Typography>
+          </Box>
+        </Box>
+      </Box>
+
+      <Grid container spacing={4}>
+        <Grid item xs={12} md={8}>
+          <Card sx={{ mb: 3 }}>
+            <CardContent>
+              <Typography variant="h5" gutterBottom fontWeight="bold">
+                Event Details
+              </Typography>
+              
+              <Stack spacing={2}>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <CalendarToday color="primary" />
+                  <Box>
+                    <Typography variant="body1" fontWeight="medium">
+                      March 28-30, 2025
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Doors open at 1:00 PM
+                    </Typography>
+                  </Box>
+                </Stack>
+
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <LocationOn color="primary" />
+                  <Box>
+                    <Typography variant="body1" fontWeight="medium">
+                      {event.venue}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {event.location}
+                    </Typography>
+                  </Box>
+                </Stack>
+
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <People color="primary" />
+                  <Box>
+                    <Typography variant="body1" fontWeight="medium">
+                      {event.sold.toLocaleString()} / {event.capacity.toLocaleString()} attending
+                    </Typography>
+                    <LinearProgress 
+                      variant="determinate" 
+                      value={(event.sold / event.capacity) * 100}
+                      sx={{ width: 200, mt: 0.5 }}
+                    />
+                  </Box>
+                </Stack>
+              </Stack>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={4}>
+          <Card sx={{ position: 'sticky', top: 20 }}>
+            <CardContent>
+              <Typography variant="h6" gutterBottom fontWeight="bold">
+                Select Tickets
+              </Typography>
+              
+              <Stack spacing={3}>
+                {ticketTiers.map((tier) => (
+                  <Paper
+                    key={tier.id}
+                    variant="outlined"
+                    sx={{ p: 2 }}
+                  >
+                    <Stack spacing={2}>
+                      <Box>
+                        <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
+                          <Box>
+                            <Typography variant="subtitle1" fontWeight="bold">
+                              {tier.name}
+                            </Typography>
+                            <Typography variant="h6" color={tier.color} fontWeight="bold">
+                              ${tier.price}
+                            </Typography>
+                          </Box>
+                          <Chip
+                            label={`${tier.available} left`}
+                            size="small"
+                            color={tier.available < 50 ? 'error' : 'success'}
+                          />
+                        </Stack>
+                        
+                        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                          {tier.description}
+                        </Typography>
+                      </Box>
+
+                      <Box>
+                        <Typography variant="caption" fontWeight="bold" display="block" gutterBottom>
+                          INCLUDES:
+                        </Typography>
+                        {tier.perks.map((perk, index) => (
+                          <Typography key={index} variant="caption" display="block" color="text.secondary">
+                            • {perk}
+                          </Typography>
+                        ))}
+                      </Box>
+
+                      <Box>
+                        <Typography variant="caption" fontWeight="bold" display="block" gutterBottom>
+                          QUANTITY:
+                        </Typography>
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <IconButton
+                            size="small"
+                            onClick={() => handleQuantityChange(tier.id, -1)}
+                            disabled={!quantities[tier.id]}
+                          >
+                            <Remove />
+                          </IconButton>
+                          <Typography sx={{ minWidth: 20, textAlign: 'center' }}>
+                            {quantities[tier.id] || 0}
+                          </Typography>
+                          <IconButton
+                            size="small"
+                            onClick={() => handleQuantityChange(tier.id, 1)}
+                            disabled={(quantities[tier.id] || 0) >= 8}
+                          >
+                            <Add />
+                          </IconButton>
+                        </Stack>
+                      </Box>
+
+                      <Stack spacing={1}>
+                        <Button
+                          variant="contained"
+                          fullWidth
+                          onClick={() => handleAddToCart(tier.id)}
+                          disabled={!quantities[tier.id]}
+                          startIcon={<ShoppingCart />}
+                          sx={{ backgroundColor: tier.color }}
+                        >
+                          Add to Cart
+                        </Button>
+                      </Stack>
+                    </Stack>
+                  </Paper>
+                ))}
+              </Stack>
+
+              <Alert 
+                icon={<Security />} 
+                severity="info" 
+                sx={{ mt: 3 }}
+              >
+                <Typography variant="caption">
+                  Secure checkout powered by Stripe.
+                </Typography>
+              </Alert>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Container>
+  );
+}
+
+========================================
+
+📁 FILE: src/components/layout/AppLayout.tsx
+----------------------------------------
+'use client';
+import { ReactNode } from 'react';
+import { Box, Container } from '@mui/material';
+import { Navigation } from './Navigation';
+
+interface AppLayoutProps {
+  children: ReactNode;
+}
+
+export function AppLayout({ children }: AppLayoutProps) {
+  return (
+    <Box 
+      sx={{ 
+        minHeight: '100vh', 
+        display: 'flex', 
+        flexDirection: 'column',
+        backgroundColor: '#fafafa',
+      }}
+    >
+      <Navigation />
+      <Box
+        component="main" 
+        sx={{ 
+          flex: 1, 
+          py: 4,
+        }}
+      >
+        {children}
+      </Box>
+    </Box>
+  );
+}
+
+========================================
+
+📁 FILE: src/components/layout/Navigation.tsx
+----------------------------------------
+'use client';
+import { useState } from 'react';
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  Box,
+  IconButton,
+  Menu,
+  MenuItem,
+  useMediaQuery,
+  useTheme,
+  Avatar,
+  Badge,
+  InputBase,
+  alpha,
+} from '@mui/material';
+import {
+  Menu as MenuIcon,
+  AccountCircle,
+  ShoppingCart,
+  FavoriteBorder,
+  Notifications,
+  Search as SearchIcon,
+} from '@mui/icons-material';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useCartStore } from '@/store/cart-store';
+import { useFavoritesStore } from "@/store/favorites-store";
+
+export function Navigation() {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [profileAnchor, setProfileAnchor] = useState<null | HTMLElement>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const router = useRouter();
+
+  // Get cart item count
+  const { getCartItemCount } = useCartStore();
+  const cartItemCount = getCartItemCount();
+  const { getFavoriteCount } = useFavoritesStore();
+  const favoriteCount = getFavoriteCount();
+
+  const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleProfile = (event: React.MouseEvent<HTMLElement>) => {
+    setProfileAnchor(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+    setProfileAnchor(null);
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/?search=${encodeURIComponent(searchQuery)}`);
+    }
+  };
+
+  const handleCartClick = () => {
+    if (cartItemCount > 0) {
+      router.push('/checkout');
+    }
+  };
+
+  return (
+    <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'background.paper', color: 'text.primary' }}>
+      <Toolbar sx={{ justifyContent: 'space-between', py: 1 }}>
+        {/* Logo */}
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <Typography
+            variant="h5"
+            component={Link}
+            href="/"
+            sx={{
+              textDecoration: 'none',
+              color: 'inherit',
+              fontWeight: 700,
+              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+            }}
+          >
+            🎫 TicketToken
+          </Typography>
+        </Box>
+
+        {/* Desktop Navigation */}
+        {!isMobile ? (
+          <Box sx={{ display: 'flex', gap: 1 }}>
+            <Button
+              color="inherit"
+              component={Link}
+              href="/"
+              sx={{
+                borderRadius: 3,
+                px: 3,
+                '&:hover': {
+                  backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                }
+              }}
+            >
+              Discover
+            </Button>
+            <Button
+              color="inherit"
+              component={Link}
+              href="/my-tickets"
+              sx={{
+                borderRadius: 3,
+                px: 3,
+                '&:hover': {
+                  backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                }
+              }}
+            >
+              My Tickets
+            </Button>
+            <Button
+              color="inherit"
+              component={Link}
+              href="/marketplace"
+              sx={{
+                borderRadius: 3,
+                px: 3,
+                '&:hover': {
+                  backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                }
+              }}
+            >
+              Marketplace
+            </Button>
+            <Button
+              color="inherit"
+              component={Link}
+              href="/social"
+              sx={{
+                borderRadius: 3,
+                px: 3,
+                '&:hover': {
+                  backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                }
+              }}
+            >
+              Social
+            </Button>
+          </Box>
+        ) : (
+          <IconButton
+            color="inherit"
+            onClick={handleMenu}
+            sx={{
+              borderRadius: 2,
+              '&:hover': {
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+              }
+            }}
+          >
+            <MenuIcon />
+          </IconButton>
+        )}
+
+        {/* Search Bar (Desktop only) */}
+        {!isMobile && (
+          <Box
+            component="form"
+            onSubmit={handleSearch}
+            sx={{
+              position: 'relative',
+              borderRadius: 3,
+              backgroundColor: alpha(theme.palette.grey[500], 0.1),
+              '&:hover': {
+                backgroundColor: alpha(theme.palette.grey[500], 0.15),
+              },
+              marginLeft: 0,
+              width: '100%',
+              maxWidth: 300,
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <Box
+              sx={{
+                padding: theme.spacing(0, 2),
+                height: '100%',
+                position: 'absolute',
+                pointerEvents: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <SearchIcon />
+            </Box>
+            <InputBase
+              placeholder="Search events..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              sx={{
+                color: 'inherit',
+                width: '100%',
+                '& .MuiInputBase-input': {
+                  padding: theme.spacing(1, 1, 1, 0),
+                  paddingLeft: `calc(1em + ${theme.spacing(4)})`,
+                  transition: theme.transitions.create('width'),
+                  width: '100%',
+                },
+              }}
+            />
+          </Box>
+        )}
+
+        {/* Right Side Icons */}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <IconButton
+            color="inherit"
+            sx={{
+              borderRadius: 2,
+              '&:hover': {
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+              }
+            }}
+          >
+            <Badge badgeContent={favoriteCount} color="error"><FavoriteBorder /></Badge>
+          </IconButton>
+
+          <IconButton
+            color="inherit"
+            sx={{
+              borderRadius: 2,
+              '&:hover': {
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+              }
+            }}
+          >
+            <Badge badgeContent={2} color="error">
+              <Notifications />
+            </Badge>
+          </IconButton>
+
+          {/* Cart Icon with Count */}
+          <IconButton
+            color="inherit"
+            onClick={handleCartClick}
+            sx={{
+              borderRadius: 2,
+              '&:hover': {
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+              }
+            }}
+          >
+            <Badge badgeContent={cartItemCount} color="primary">
+              <ShoppingCart />
+            </Badge>
+          </IconButton>
+
+          <IconButton
+            onClick={handleProfile}
+            sx={{
+              borderRadius: 2,
+              '&:hover': {
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+              }
+            }}
+          >
+            <Avatar
+              sx={{
+                width: 32,
+                height: 32,
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              }}
+            >
+              K
+            </Avatar>
+          </IconButton>
+        </Box>
+
+        {/* Mobile Menu */}
+        <Menu
+          anchorEl={anchorEl}
+          open={Boolean(anchorEl)}
+          onClose={handleClose}
+          PaperProps={{
+            sx: {
+              borderRadius: 3,
+              mt: 1,
+              minWidth: 200,
+            }
+          }}
+        >
+          <MenuItem onClick={handleClose} component={Link} href="/">
+            Discover
+          </MenuItem>
+          <MenuItem onClick={handleClose} component={Link} href="/my-tickets">
+            My Tickets
+          </MenuItem>
+          <MenuItem onClick={handleClose} component={Link} href="/marketplace">
+            Marketplace
+          </MenuItem>
+          <MenuItem onClick={handleClose} component={Link} href="/social">
+            Social
+          </MenuItem>
+        </Menu>
+
+        {/* Profile Menu */}
+        <Menu
+          anchorEl={profileAnchor}
+          open={Boolean(profileAnchor)}
+          onClose={handleClose}
+          PaperProps={{
+            sx: {
+              borderRadius: 3,
+              mt: 1,
+              minWidth: 200,
+            }
+          }}
+        >
+          <MenuItem onClick={() => { handleClose(); router.push("/profile"); }}>Profile</MenuItem>
+          <MenuItem onClick={() => { handleClose(); router.push("/settings"); }}>Settings</MenuItem>
+          <MenuItem onClick={() => { handleClose(); router.push("/wallet"); }}>Wallet</MenuItem>
+          <MenuItem onClick={() => { handleClose(); alert("Logged out!"); }}>Logout</MenuItem>
+        </Menu>
+      </Toolbar>
+    </AppBar>
+  );
+}
+
+========================================
+
+📁 FILE: src/components/layout/Footer.tsx
+----------------------------------------
+'use client';
+import {
+  Box,
+  Container,
+  Grid,
+  Typography,
+  Link,
+  Stack,
+  IconButton,
+  Divider,
+} from '@mui/material';
+import {
+  Facebook,
+  Twitter,
+  Instagram,
+  YouTube,
+  LinkedIn,
+  Email,
+  Phone,
+} from '@mui/icons-material';
+
+export function Footer() {
+  return (
+    <Box
+      component="footer"
+      sx={{
+        bgcolor: 'grey.900',
+        color: 'white',
+        pt: 6,
+        pb: 3,
+        mt: 8,
+      }}
+    >
+      <Container maxWidth="lg">
+        <Grid container spacing={4}>
+          {/* Brand */}
+          <Grid item xs={12} md={3}>
+            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
+              🎫 TicketToken
+            </Typography>
+            <Typography variant="body2" sx={{ mb: 3, opacity: 0.8 }}>
+              The future of ticketing. Pay 90% less in fees with blockchain technology.
+            </Typography>
+            <Stack direction="row" spacing={1}>
+              <IconButton sx={{ color: 'white' }}>
+                <Facebook />
+              </IconButton>
+              <IconButton sx={{ color: 'white' }}>
+                <Twitter />
+              </IconButton>
+              <IconButton sx={{ color: 'white' }}>
+                <Instagram />
+              </IconButton>
+              <IconButton sx={{ color: 'white' }}>
+                <YouTube />
+              </IconButton>
+            </Stack>
+          </Grid>
+
+          {/* Quick Links */}
+          <Grid item xs={12} sm={6} md={2}>
+            <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+              Quick Links
+            </Typography>
+            <Stack spacing={1}>
+              <Link href="/" color="inherit" underline="hover">Browse Events</Link>
+              <Link href="/my-tickets" color="inherit" underline="hover">My Tickets</Link>
+              <Link href="/marketplace" color="inherit" underline="hover">Marketplace</Link>
+              <Link href="/collection" color="inherit" underline="hover">Collection</Link>
+            </Stack>
+          </Grid>
+
+          {/* Support */}
+          <Grid item xs={12} sm={6} md={2}>
+            <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+              Support
+            </Typography>
+            <Stack spacing={1}>
+              <Link href="/help" color="inherit" underline="hover">Help Center</Link>
+              <Link href="/contact" color="inherit" underline="hover">Contact Us</Link>
+              <Link href="/refunds" color="inherit" underline="hover">Refunds</Link>
+              <Link href="/safety" color="inherit" underline="hover">Safety</Link>
+            </Stack>
+          </Grid>
+
+          {/* Company */}
+          <Grid item xs={12} sm={6} md={2}>
+            <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+              Company
+            </Typography>
+            <Stack spacing={1}>
+              <Link href="/about" color="inherit" underline="hover">About Us</Link>
+              <Link href="/careers" color="inherit" underline="hover">Careers</Link>
+              <Link href="/press" color="inherit" underline="hover">Press</Link>
+              <Link href="/investors" color="inherit" underline="hover">Investors</Link>
+            </Stack>
+          </Grid>
+
+          {/* Legal */}
+          <Grid item xs={12} sm={6} md={3}>
+            <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+              Legal & Privacy
+            </Typography>
+            <Stack spacing={1}>
+              <Link href="/terms" color="inherit" underline="hover">Terms of Service</Link>
+              <Link href="/privacy" color="inherit" underline="hover">Privacy Policy</Link>
+              <Link href="/cookies" color="inherit" underline="hover">Cookie Policy</Link>
+              <Link href="/accessibility" color="inherit" underline="hover">Accessibility</Link>
+            </Stack>
+          </Grid>
+        </Grid>
+
+        <Divider sx={{ my: 4, borderColor: 'grey.700' }} />
+
+        {/* Bottom section */}
+        <Grid container justifyContent="space-between" alignItems="center">
+          <Grid item xs={12} md={6}>
+            <Typography variant="body2" sx={{ opacity: 0.7 }}>
+              © 2025 TicketToken, Inc. All rights reserved.
+            </Typography>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Stack direction="row" spacing={3} justifyContent={{ xs: 'flex-start', md: 'flex-end' }}>
+              <Typography variant="body2" sx={{ opacity: 0.7 }}>
+                Built on Solana
+              </Typography>
+              <Typography variant="body2" sx={{ opacity: 0.7 }}>
+                Powered by Web3
+              </Typography>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
+  );
+}
+
+========================================
+
+📁 FILE: src/components/features/events/EventCard.tsx
+----------------------------------------
+'use client';
+import {
+  Card,
+  CardMedia,
+  CardContent,
+  Typography,
+  Box,
+  Chip,
+  IconButton,
+  Avatar,
+  AvatarGroup,
+  LinearProgress,
+} from '@mui/material';
+import {
+  FavoriteOutlined,
+  Favorite,
+  LocationOn,
+  CalendarToday,
+  Star,
+} from '@mui/icons-material';
+import { format, parseISO } from 'date-fns';
+import Link from 'next/link';
+import { useFavoritesStore } from '@/store/favorites-store';
+
+interface Event {
+  id: string;
+  title: string;
+  artist: string;
+  venue: string;
+  location: string;
+  date: string;
+  time: string;
+  image: string;
+  minPrice: number;
+  maxPrice: number;
+  genre: string;
+  capacity: number;
+  sold: number;
+  rating: number;
+  badges: string[];
+}
+
+interface EventCardProps {
+  event: Event;
+}
+
+export function EventCard({ event }: EventCardProps) {
+  const { addFavorite, removeFavorite, isFavorite } = useFavoritesStore();
+  const isEventFavorited = isFavorite(event.id);
+
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (isEventFavorited) {
+      removeFavorite(event.id);
+    } else {
+      addFavorite({
+        id: event.id,
+        title: event.title,
+        artist: event.artist,
+        date: event.date,
+        venue: event.venue,
+        image: event.image,
+        minPrice: event.minPrice,
+      });
+    }
+  };
+
+  const soldPercentage = Math.round((event.sold / event.capacity) * 100);
+  const friendsGoing = [
+    'https://i.pravatar.cc/150?img=1',
+    'https://i.pravatar.cc/150?img=2',
+    'https://i.pravatar.cc/150?img=3',
+  ];
+  const friendsGoingCount = 12;
+
+  return (
+    <Link href={`/events/${event.id}`} style={{ textDecoration: 'none' }}>
+      <Card
+        sx={{
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          transition: 'all 0.3s ease',
+          cursor: 'pointer',
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            boxShadow: '0 12px 40px rgba(0,0,0,0.15)',
+          },
+        }}
+      >
+        <Box sx={{ position: 'relative' }}>
+          <CardMedia
+            component="img"
+            height="200"
+            image={event.image}
+            alt={event.title}
+            sx={{
+              transition: 'transform 0.3s ease',
+              '&:hover': {
+                transform: 'scale(1.05)',
+              },
+            }}
+          />
+
+          {/* Overlay gradient */}
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: 'linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%)',
+              opacity: 0,
+              transition: 'opacity 0.3s ease',
+              '&:hover': {
+                opacity: 1,
+              },
+            }}
+          />
+
+          {/* Badges */}
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 12,
+              left: 12,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 1,
+            }}
+          >
+            {event.badges.map((badge, index) => (
+              <Chip
+                key={index}
+                label={badge}
+                size="small"
+                sx={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                  color: 'black',
+                  fontWeight: 600,
+                  fontSize: '0.75rem',
+                }}
+              />
+            ))}
+          </Box>
+
+          {/* Favorite button */}
+          <IconButton
+            sx={{
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              backgroundColor: 'rgba(255, 255, 255, 0.9)',
+              '&:hover': {
+                backgroundColor: 'rgba(255, 255, 255, 1)',
+                transform: 'scale(1.1)',
+              },
+              transition: 'all 0.2s ease',
+            }}
+            size="small"
+            onClick={handleFavoriteClick}
+          >
+            {isEventFavorited ? (
+              <Favorite fontSize="small" sx={{ color: '#ef4444' }} />
+            ) : (
+              <FavoriteOutlined fontSize="small" />
+            )}
+          </IconButton>
+
+          {/* Price badge */}
+          <Box
+            sx={{
+              position: 'absolute',
+              bottom: -16,
+              right: 16,
+              backgroundColor: 'primary.main',
+              color: 'white',
+              borderRadius: 2,
+              px: 2,
+              py: 1,
+              fontWeight: 700,
+              fontSize: '1rem',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+              zIndex: 2,
+            }}
+          >
+            ${event.minPrice}
+            {event.maxPrice > event.minPrice && (
+              <Typography component="span" variant="caption" sx={{ opacity: 0.8, ml: 0.5 }}>
+                - ${event.maxPrice}
+              </Typography>
+            )}
+          </Box>
+        </Box>
+
+        <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', p: 2, pt: 3 }}>
+          {/* Event details */}
+          <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, fontSize: '1.1rem' }}>
+            {event.title}
+          </Typography>
+
+          <Typography variant="body1" color="primary.main" sx={{ fontWeight: 600, mb: 2 }}>
+            {event.artist}
+          </Typography>
+
+          {/* Date and location */}
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+            <CalendarToday fontSize="small" sx={{ color: 'text.secondary' }} />
+            <Typography variant="body2" color="text.secondary">
+              {format(parseISO(event.date), 'MMM d, yyyy')} • {event.time}
+            </Typography>
+          </Box>
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+            <LocationOn fontSize="small" sx={{ color: 'text.secondary' }} />
+            <Typography variant="body2" color="text.secondary">
+              {event.venue} • {event.location}
+            </Typography>
+          </Box>
+
+          {/* Sold progress */}
+          <Box sx={{ mb: 2 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+              <Typography variant="caption" color="text.secondary">
+                {event.sold.toLocaleString()} / {event.capacity.toLocaleString()} sold
+              </Typography>
+              <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                {Math.round(soldPercentage)}%
+              </Typography>
+            </Box>
+            <LinearProgress
+              variant="determinate"
+              value={soldPercentage}
+              sx={{
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                '& .MuiLinearProgress-bar': {
+                  borderRadius: 3,
+                  background: soldPercentage > 85
+                    ? 'linear-gradient(90deg, #f59e0b 0%, #ef4444 100%)'
+                    : 'linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%)',
+                },
+              }}
+            />
+          </Box>
+
+          {/* Bottom section */}
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 'auto' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <AvatarGroup max={3} sx={{ '& .MuiAvatar-root': { width: 28, height: 28 } }}>
+                {friendsGoing.map((avatar, index) => (
+                  <Avatar key={index} src={avatar} sx={{ width: 28, height: 28 }} />
+                ))}
+              </AvatarGroup>
+              <Typography variant="caption" color="text.secondary">
+                +{friendsGoingCount} going
+              </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              <Star fontSize="small" sx={{ color: '#fbbf24' }} />
+              <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                {event.rating}
+              </Typography>
+            </Box>
+          </Box>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+========================================
+
+📁 FILE: src/app/globals.css
+----------------------------------------
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(99, 102, 241, 0.2);
+  color: #4338ca;
+}
+
+/* Remove focus outline for mouse users */
+.js-focus-visible :focus:not(.focus-visible) {
+  outline: none;
+}
+
+/* Custom gradients */
+.gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.gradient-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+========================================
+
+📁 FILE: package.json
+----------------------------------------
+{
+  "name": "tickettoken-consumer",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@hookform/resolvers": "^5.1.1",
+    "@mui/icons-material": "^7.1.2",
+    "@mui/material": "^7.1.2",
+    "@mui/x-date-pickers": "^8.5.3",
+    "@solana/wallet-adapter-react": "^0.15.35",
+    "@solana/wallet-adapter-react-ui": "^0.9.35",
+    "@solana/wallet-adapter-wallets": "^0.19.32",
+    "@solana/web3.js": "^1.98.2",
+    "@stripe/react-stripe-js": "^3.7.0",
+    "@stripe/stripe-js": "^7.4.0",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^12.19.1",
+    "immer": "^10.1.1",
+    "jose": "^6.0.11",
+    "lucide-react": "^0.523.0",
+    "next": "^15.4.0-canary.102",
+    "react": "^19.0.0-rc.1",
+    "react-dom": "^19.0.0-rc.1",
+    "react-hook-form": "^7.58.1",
+    "zod": "^3.25.67",
+    "zustand": "^5.0.6"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20.19.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.4",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+
+========================================
+
